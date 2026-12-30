@@ -3,6 +3,25 @@
   const { search, matchRanges, excerpt } = window.PortfolioSearch;
   const dialog = document.querySelector('#command-palette');
   const trigger = document.querySelector('.command-trigger');
+  if (!dialog || !trigger) return;
+  const scriptSrc = document.currentScript?.getAttribute('src') || '';
+  const rootPrefix = scriptSrc.startsWith('../') ? '../' : '';
+  const projectRoutes = {
+    'project-trex': 'projects/trex.html',
+    'project-hajinaji': 'projects/hajinaji.html',
+    'project-crackit': 'projects/crackit.html',
+    'project-imin': 'projects/imin.html',
+    'project-norsemap': 'projects/norsemap-iviking.html',
+    'project-educational-ereader': 'projects/educational-ereader.html',
+    'project-ice2hot': 'projects/ice2hot.html',
+    'project-hexia': 'projects/hexia.html',
+    'project-shareclub': 'projects/shareclub.html'
+  };
+  const resolveHref = item => {
+    if (item.href) return `${rootPrefix}${item.href}`;
+    if (projectRoutes[item.id]) return `${rootPrefix}${projectRoutes[item.id]}`;
+    return document.getElementById(item.id) ? `#${item.id}` : `${rootPrefix}index.html#${item.id}`;
+  };
   const input = document.querySelector('#command-input');
   const results = document.querySelector('#search-results');
   const status = document.querySelector('#search-status');
@@ -66,7 +85,7 @@
     matches.forEach(item => {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = `#${item.id}`;
+      link.href = resolveHref(item);
       link.className = 'search-result';
       const location = document.createElement('span');
       location.className = 'search-result-location';
@@ -156,7 +175,7 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const href = link.getAttribute('href');
     close();
-    if (!href.startsWith('#')) return;
+    if (!href || !href.startsWith('#')) return;
     const destination = document.getElementById(href.slice(1));
     if (!destination) return;
     event.preventDefault();

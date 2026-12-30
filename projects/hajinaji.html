@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdfc">
+  <meta name="description" content="HajiNaji case study: digital library with 350+ religious books, search, offline reading, audio features, PDF viewer, and ObjectBox caching.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HajiNaji | Salman Naghori — Flutter Developer">
+  <meta property="og:description" content="350+ religious books with API-to-ObjectBox offline caching built with Flutter, BLoC, ObjectBox, Firebase Phone Auth, and PHP REST API.">
+  <title>HajiNaji | Salman Naghori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=20261029-search-1">
+  <link rel="stylesheet" href="../projects.css?v=20261231-2">
+</head>
+<body class="subpage" data-theme="hajinaji">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Salman Naghori, home"><span class="brand-mark">SN<span>.</span></span><span class="brand-name">Salman Naghori</span></a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../projects.html" aria-current="page">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#wall">The Wall</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="subpage-back-link" href="../projects.html">← All projects</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="projects-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../projects.html">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">HajiNaji</span>
+        </nav>
+
+        <div class="detail-hero-grid">
+          <div>
+            <div class="detail-kicker-row">
+              <span class="detail-number-badge">02 / 09</span>
+              <span class="detail-type-badge">Digital library</span>
+            </div>
+            <h1 class="detail-title">HajiNaji</h1>
+            <p class="detail-overview">Digital reading platform with 350+ religious books, search, offline reading, audio features, and a PDF viewer.</p>
+            <div class="detail-store-row">
+              <a class="store-btn store-btn-primary" href="https://play.google.com/store/apps/details?id=com.hajinajiapp&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="HajiNaji on Google Play">Google Play <span aria-hidden="true">↗</span></a>
+              <a class="store-btn" href="https://apps.apple.com/in/app/hajinaji-library/id876842889" target="_blank" rel="noopener noreferrer" aria-label="HajiNaji on the App Store">App Store <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <aside class="detail-meta-card" aria-label="Project summary">
+            <dl class="detail-meta-list">
+              <div class="detail-meta-item">
+                <dt>My role</dt>
+                <dd>Flutter Developer in a team</dd>
+              </div>
+              <div class="detail-meta-item">
+                <dt>Focus area</dt>
+                <dd>Performance optimization &amp; offline caching</dd>
+              </div>
+              <div class="detail-meta-item">
+                <dt>Team</dt>
+                <dd>3 other Flutter developers, 1 backend, 1 QA</dd>
+              </div>
+              <div class="detail-meta-item">
+                <dt>Platforms</dt>
+                <dd>Android &amp; iOS</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container detail-body">
+      <section class="detail-section detail-reveal" aria-labelledby="problem-solution-heading">
+        <div class="detail-section-head">
+          <span class="detail-eyebrow">Problem &amp; solution</span>
+          <h2 id="problem-solution-heading">Fewer repeat requests across 350+ books</h2>
+        </div>
+        <div class="detail-two-col">
+          <article class="detail-panel">
+            <h3>The problem</h3>
+            <p>Repeated API calls created unnecessary network traffic when users returned to previously fetched books.</p>
+          </article>
+          <article class="detail-panel panel-secondary">
+            <h3>The solution</h3>
+            <p>Implemented an API-to-ObjectBox caching flow: fetch uncached book data, store it locally, and serve existing records from local storage for subsequent access across a 350+ book library.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="flow-heading">
+        <div class="detail-section-head">
+          <span class="detail-eyebrow">Step-by-step flow</span>
+          <h2 id="flow-heading">API-to-ObjectBox caching workflow</h2>
+        </div>
+        <ol class="flow-list">
+          <li class="flow-step">
+            <span class="flow-index" aria-hidden="true">01</span>
+            <div class="flow-content">
+              <h3>Check ObjectBox</h3>
+              <p>Look up whether the requested book record is already cached locally in ObjectBox.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-index" aria-hidden="true">02</span>
+            <div class="flow-content">
+              <h3>Fetch from API if not cached</h3>
+              <p>When a record is missing locally, fetch the book data from the PHP REST API.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-index" aria-hidden="true">03</span>
+            <div class="flow-content">
+              <h3>Save locally</h3>
+              <p>Store the fetched book record in ObjectBox for offline and repeat access.</p>
+            </div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-index" aria-hidden="true">04</span>
+            <div class="flow-content">
+              <h3>Reuse the saved record</h3>
+              <p>Serve cached records from local storage during subsequent reading sessions.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="detail-section detail-reveal" aria-labelledby="features-heading">
+        <div class="detail-section-head">
+          <span class="detail-eyebrow">Key features</span>
+          <h2 id="features-heading">What HajiNaji supports</h2>
+        </div>
+        <ul class="feature-grid">
+          <li class="feature-item">350+ religious books library</li>
+          <li class="feature-item">Book search</li>
+          <li class="feature-item">Offline reading with local caching</li>
+          <li class="feature-item">Audio features</li>
+          <li class="feature-item">PDF viewer</li>
+        </ul>
+      </section>
+
+      <section class="detail-section detail-reveal" aria-labelledby="tech-heading">
+        <div class="detail-section-head">
+          <span class="detail-eyebrow">Tech used</span>
+          <h2 id="tech-heading">Stack in this project</h2>
+        </div>
+        <dl class="tech-grid">
+          <div class="tech-card">
+            <dt>Flutter</dt>
+            <dd>Mobile app development for Android and iOS.</dd>
+          </div>
+          <div class="tech-card">
+            <dt>BLoC</dt>
+            <dd>State management across app features.</dd>
+          </div>
+          <div class="tech-card">
+            <dt>ObjectBox</dt>
+            <dd>Local storage for caching fetched book records and offline reading.</dd>
+          </div>
+          <div class="tech-card">
+            <dt>Firebase Phone Auth</dt>
+            <dd>Phone number authentication.</dd>
+          </div>
+          <div class="tech-card">
+            <dt>PHP REST API</dt>
+            <dd>Fetching book data when records are not cached.</dd>
+          </div>
+          <div class="tech-card">
+            <dt>PDF viewer</dt>
+            <dd>Displaying PDF books inside the application.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <nav class="project-pager" aria-label="Project navigation">
+        <a class="pager-link" href="trex.html">
+          <span class="pager-label">← Previous project</span>
+          <span class="pager-title">01 · TREX</span>
+        </a>
+        <a class="pager-link pager-next" href="crackit.html">
+          <span class="pager-label">Next project →</span>
+          <span class="pager-title">03 · CrackIt</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-intro"><span class="footer-monogram">SN<span>.</span></span><p>Flutter Developer building thoughtful mobile experiences from architecture to release.</p></div>
+      <div class="footer-column"><strong>EXPLORE</strong><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../projects.html">All projects</a><a href="../index.html#skills">Expertise</a><a href="../index.html#wall">The Wall</a></div>
+      <div class="footer-column"><strong>CONNECT</strong><a href="mailto:salmannaghori@gmail.com">Email</a><a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Salman Naghori. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
+  </footer>
+
+  <script src="../projects.js?v=20261231-2"></script>
+</body>
+</html>

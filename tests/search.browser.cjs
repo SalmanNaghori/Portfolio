@@ -57,14 +57,24 @@ const fs = require('node:fs');
     assert.equal(await page.locator('.search-result').first().evaluate(el => el === document.activeElement), true);
     await page.keyboard.press('ArrowUp');
     assert.equal(await input.evaluate(el => el === document.activeElement), true);
+    await Promise.all([
+      page.waitForURL('**/projects/hajinaji.html'),
+      input.press('Enter')
+    ]);
+    assert.ok(page.url().endsWith('/projects/hajinaji.html'));
+    assert.equal((await page.locator('h1.detail-title').textContent()).trim(), 'HajiNaji');
+    await page.goto(url);
+    await open();
+    await input.fill('ObjectBox');
+    await page.getByRole('button', { name: 'Skills', exact: true }).click();
     await input.press('Enter');
     assert.equal(await dialog.evaluate(el => el.open), false);
-    assert.ok(page.url().endsWith('#project-hajinaji'));
-    assert.equal(await page.locator('#project-hajinaji').evaluate(el => el === document.activeElement), true);
+    assert.ok(page.url().endsWith('#skill-data'));
+    assert.equal(await page.locator('#skill-data').evaluate(el => el === document.activeElement), true);
     await page.keyboard.press('Control+k');
     assert.equal(await dialog.evaluate(el => el.open), true);
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#project-hajinaji').evaluate(el => el === document.activeElement), true);
+    assert.equal(await page.locator('#skill-data').evaluate(el => el === document.activeElement), true);
     await open();
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.command-trigger').evaluate(el => el === document.activeElement), true);
