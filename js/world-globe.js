@@ -166,3 +166,16 @@
     window.requestAnimationFrame(tick);
   }
 })();
+
+// Cursor-following Drag pill on the globe card
+(() => {
+  const card = document.querySelector('.bento-globe-card');
+  const pill = document.querySelector('#globe-drag-pill');
+  if (!card || !pill) return;
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    pill.style.transform = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0) scale(1)`;
+  }, { passive: true });
+  card.addEventListener('pointerdown', () => card.classList.add('is-dragging'));
+  window.addEventListener('pointerup', () => card.classList.remove('is-dragging'));
+})();

@@ -7,7 +7,7 @@ const {
   notesToCsv,
   validateNote,
   createNote
-} = require('../wall-core.js');
+} = require('../js/wall-core.js');
 
 test('wall core: default notes list contains valid notes', () => {
   assert.ok(Array.isArray(DEFAULT_NOTES));

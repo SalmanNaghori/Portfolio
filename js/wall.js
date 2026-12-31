@@ -85,13 +85,10 @@
     notes.forEach(note => {
       const card = document.createElement('article');
       card.className = 'wall-card';
-      card.style.background = `linear-gradient(145deg, rgba(30, 20, 60, 0.7), rgba(18, 14, 45, 0.9))`;
-      card.style.borderColor = `${note.color || '#ff99ae'}44`;
 
       const initial = (note.name || 'G').trim().charAt(0).toUpperCase();
       const accent = document.createElement('div');
       accent.className = 'wall-card-accent';
-      accent.style.background = `linear-gradient(90deg, ${note.color || '#ff99ae'}, #ffffff)`;
 
       const top = document.createElement('div');
       top.className = 'wall-card-top';
@@ -124,6 +121,17 @@
       card.appendChild(accent);
       card.appendChild(top);
       if (note.message) card.appendChild(body);
+
+      if (note.media && /^(https?:\/\/|data:image\/(gif|png|jpe?g|webp);base64,)/i.test(note.media)) {
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'wall-card-drawing wall-card-media';
+        const img = document.createElement('img');
+        img.src = note.media;
+        img.alt = `GIF or image shared by ${note.name}`;
+        img.loading = 'lazy';
+        mediaWrap.appendChild(img);
+        card.appendChild(mediaWrap);
+      }
 
       if (note.drawing) {
         const drawingWrap = document.createElement('div');
@@ -318,15 +326,38 @@
   }
 
   if (form && dialog) {
-    form.addEventListener('submit', (e) => {
+    const mediaUrlInput = document.querySelector('#wall-media-input');
+    const mediaFileInput = document.querySelector('#wall-media-file');
+
+    const readMediaFile = () => new Promise((resolve) => {
+      const file = mediaFileInput?.files?.[0];
+      if (!file) return resolve('');
+      if (file.size > 1024 * 1024) {
+        alert('Please choose a GIF or image smaller than 1 MB for local wall storage.');
+        return resolve(null);
+      }
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = (nameInput?.value || '').trim();
       const message = (msgInput?.value || '').trim();
       const drawing = getDrawingDataUrl();
+      const urlRaw = (mediaUrlInput?.value || '').trim();
+      const safeUrl = /^https?:\/\//i.test(urlRaw) ? urlRaw : '';
+      const fileData = await readMediaFile();
+      if (fileData === null) return;
+      const media = fileData || safeUrl;
 
-      const validation = validateNote ? validateNote({ name, message, drawing }) : { isValid: Boolean(name && (message || drawing)) };
+      const validation = validateNote
+        ? validateNote({ name, message: message || (media ? 'Shared a GIF/image' : ''), drawing })
+        : { isValid: Boolean(name && (message || drawing || media)) };
       if (!validation.isValid) {
-        alert(validation.errors ? validation.errors.join(' ') : 'Please enter your name and a note or drawing.');
+        alert(validation.errors ? validation.errors.join(' ') : 'Please enter your name and a note, drawing, or GIF.');
         return;
       }
 
@@ -338,6 +369,7 @@
         color: selectedColor,
         drawing
       };
+      if (media) newNote.media = media;
 
       notes.unshift(newNote);
       saveNotes();

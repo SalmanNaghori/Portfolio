@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="awrs.css?v=20261231g">
+  <link rel="stylesheet" href="css/main.css?v=20261231g">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,16 +78,36 @@
   <script type="application/json" id="search-index">[{"id": "home", "title": "Home", "category": "Pages", "href": "index.html", "body": "Salman Naghori Flutter Developer"}, {"id": "projects", "title": "Projects", "category": "Pages", "href": "projects.html", "body": "Store-live Flutter apps"}, {"id": "wall", "title": "The Wall", "category": "Pages", "href": "wall.html", "body": "Visitor notes and drawings"}, {"id": "contact", "title": "Contact", "category": "Pages", "href": "contact.html", "body": "Email LinkedIn GitHub"}, {"id": "about", "title": "About me", "category": "Pages", "href": "index.html#about", "body": "Ahmedabad Ganpat University"}, {"id": "experience", "title": "Experience", "category": "Experience", "href": "index.html#experience", "body": "Impero IT Services Flutter Developer 9+ production apps"}, {"id": "skills", "title": "My stack", "category": "Skills", "href": "index.html#skills", "body": "Flutter Dart BLoC Firebase ObjectBox REST Google Maps"}, {"id": "skill-data", "title": "Data & Device Features", "category": "Skills", "href": "index.html#skill-data", "body": "ObjectBox Hive Offline Caching Google Maps PDF"}, {"id": "project-trex", "title": "TREX", "category": "Projects", "href": "projects/trex.html", "metadata": "Flutter Cubit REST APIs FCM AWS S3", "body": "Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports. TREX is a travel app for recommendations from friends, trip planning, and shared itineraries. Social post imports from Instagram and TikTok run in a non-blocking flow so people can keep using the app while media is processed."}, {"id": "project-hajinaji", "title": "HajiNaji", "category": "Projects", "href": "projects/hajinaji.html", "metadata": "Flutter BLoC ObjectBox Firebase Auth PDF", "body": "Digital library with 350+ religious books, search, audio, PDF reading, and offline ObjectBox caching. HajiNaji is a digital reading platform with 350+ religious books, search, offline reading, audio features, and a PDF viewer. Previously fetched books are served from ObjectBox so repeat visits do not repeat the same API calls."}, {"id": "project-crackit", "title": "CrackIt", "category": "Projects", "href": "projects/crackit.html", "metadata": "Flutter BLoC Firebase Dio GetIt", "body": "Exam prep with practice tests, mock exams, learning paths, progress analytics, reminders, and subscriptions. CrackIt is an exam preparation app with practice tests, mock exams, learning paths, progress analytics, reminders, and premium content."}, {"id": "project-imin", "title": "imin", "category": "Projects", "href": "projects/imin.html", "metadata": "Flutter BLoC Socket.IO Google Maps Mixpanel", "body": "Activity discovery with events, real-time chat, maps, recommendations, and analytics. imin is a social activity platform to create and join events, with real-time chat, map search, location features, interest-based recommendations, and event analytics."}, {"id": "project-norsemap", "title": "NorseMap / iViking", "category": "Projects", "href": "projects/norsemap-iviking.html", "metadata": "Flutter Clean Architecture Firebase Dio Maps", "body": "Viking heritage mapping with geolocation, photo submissions, archive access, and offline request queuing. NorseMap / iViking is a Viking heritage mapping app for a European research initiative, with map navigation, geolocation, photo submissions, push notifications, public archive access, and offline request queuing."}, {"id": "project-hexia", "title": "Hexia", "category": "Projects", "href": "projects/hexia.html", "metadata": "Flutter BLoC PHP REST APIs Firebase Zego", "body": "Healthcare app for doctor booking, symptoms, reminders, video consultations, and nearby labs. Hexia is a healthcare app for doctor consultation booking, symptom-based suggestions, appointments, medication reminders, video consultations, and nearby labs."}]</script>
   
   <main id="main">
-    <section class="page-hero wrap wall-hero" id="wall">
-      <div>
-        <p class="kicker">The wall remembers</p>
-        <h1 class="page-title">Words left <em>on the wall.</em></h1>
-        <p class="lead">Notes and drawings from people passing through. Write a line or draw one, and pin it here on this device.</p>
-        <p class="muted" id="wall-count-badge"><span>Loading notes…</span></p>
+    <section class="page-hero wrap wall-hero wall-hero-editorial" id="wall">
+      <div class="wall-hero-top">
+        <div class="wall-hero-copy">
+          <p class="kicker wall-kicker">The wall remembers <svg class="wall-heart" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14c5 0 8-8 12-10 3-1.5 5 2 3 5-1.5 2-4 3-3 6 1 3 8 0 11-5 2-3 5-3 9 1"/></svg></p>
+          <h1 class="page-title wall-title">Words left<br><em>on the wall.</em></h1>
+          <p class="lead">Notes and drawings from people passing through. Write a line or draw one, and pin it here on this device.</p>
+        </div>
+        <div class="wall-cta-wrap">
+          <svg class="wall-swoop" viewBox="0 0 540 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 88 C 88 54, 152 84, 198 62 C 228 48, 222 24, 200 38 C 180 50, 204 82, 248 68 C 320 44, 378 24, 466 34"/>
+            <path d="M358 34 C 350 8, 526 -4, 532 42 C 536 74, 392 92, 348 56 C 334 44, 346 28, 366 24" opacity="0.88"/>
+          </svg>
+          <button class="btn btn-primary wall-mark-btn" type="button" id="wall-drop-btn">✎ Leave a mark →</button>
+          <div class="wall-avatar-join">
+            <div class="wall-avatar-stack" aria-hidden="true">
+              <span style="background:#f472b6">A</span>
+              <span style="background:#60a5fa">D</span>
+              <span style="background:#a78bfa">P</span>
+              <span style="background:#fbbf24">J</span>
+            </div>
+            <p class="wall-cta-note">Join <strong>Alex</strong>, <strong>Devin</strong> and 2 others</p>
+          </div>
+        </div>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" type="button" id="wall-drop-btn">Leave a mark →</button>
-        <button class="quiet-export" type="button" id="wall-export-btn">Export notes (CSV)</button>
+      <div class="wall-meta-bar">
+        <p class="wall-meta-count" id="wall-count-badge"><span>Loading notes…</span></p>
+        <div class="wall-meta-right">
+          <button class="quiet-export" type="button" id="wall-export-btn">Export CSV ↓</button>
+          <span class="wall-live-badge"><i></i>Local</span>
+        </div>
       </div>
     </section>
     <section class="wrap" style="padding-bottom:80px">
@@ -104,6 +124,11 @@
           <div class="wall-form-field"><label class="wall-form-label" for="wall-msg-input">Message</label> <span class="wall-char-count" id="wall-char-count">0 / 200</span><textarea class="wall-textarea" id="wall-msg-input" rows="3" maxlength="200"></textarea></div>
           <div class="wall-form-field"><span class="wall-form-label">Note Color</span><div class="wall-color-picker" id="wall-color-picker" role="radiogroup" aria-label="Choose note color"></div></div>
           <div class="wall-form-field"><span class="wall-form-label">Optional Drawing</span><div class="wall-canvas-container"><canvas id="wall-canvas" width="480" height="200"></canvas><div class="wall-canvas-tools"><button type="button" class="wall-btn-sm" id="wall-canvas-undo">Undo</button> <button type="button" class="wall-btn-sm" id="wall-canvas-clear">Clear</button></div></div></div>
+          <div class="wall-form-field">
+            <label class="wall-form-label" for="wall-media-input">Optional GIF / Image (URL or file)</label>
+            <input class="wall-input" id="wall-media-input" type="url" placeholder="https://media.giphy.com/... (optional)">
+            <input class="wall-media-file" id="wall-media-file" type="file" accept="image/gif,image/png,image/jpeg,image/webp" aria-label="Upload GIF or image file">
+          </div>
           <button class="btn btn-primary wall-form-submit" type="submit">Pin note to Wall</button>
         </form>
       </div>
@@ -126,8 +151,8 @@
     </div>
   </footer>
   <button class="back-top" type="button" aria-label="Back to top">↑</button>
-  <script src="search-core.js"></script>
-  <script src="awrs.js?v=20261231g"></script>
-  <script src="wall-core.js"></script><script src="wall.js"></script>
+  <script src="js/search-core.js"></script>
+  <script src="js/app.js?v=20261231g"></script>
+  <script src="js/wall-core.js"></script><script src="js/wall.js"></script>
 </body>
 </html>

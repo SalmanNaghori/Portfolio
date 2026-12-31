@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="awrs.css?v=20261231g">
+  <link rel="stylesheet" href="css/main.css?v=20261231g">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,22 +94,27 @@
       <div class="wrap">
         <h2 class="reveal">About <em>me.</em></h2>
         <div class="about-bento about-bento-3">
-          <article class="bento reveal">
-            <div class="case-title-row"><div class="app-icon" style="display:grid;place-items:center;background:#164e63">SN</div><div><h3>Salman Naghori</h3><p class="muted">Flutter Developer · 4 years</p></div></div>
-            <p class="muted">I build reliable Flutter products from responsive UI and state management to backend integrations, testing, and release. I care about useful experiences, performance, and code that teams can maintain.</p>
-            <div class="chips"><span>Production apps</span><span>Mobile-first</span><span>Clean code</span></div>
+          <article class="bento bento-bio-card reveal">
+            <div class="case-title-row"><div class="app-icon-ring" aria-hidden="true">SN</div><div><h3>Salman Naghori</h3><p class="muted">Flutter Developer · 4 years</p></div></div>
+            <p class="muted bio-copy">I build reliable Flutter products from responsive UI and state management to backend integrations, testing, and release. I care about useful experiences, performance, and code that teams can maintain.</p>
           </article>
           <article class="bento bento-globe-card reveal">
             <p class="kicker">Flexible with time zones</p>
             <h3>Based in Ahmedabad, <em>available globally.</em></h3>
             <canvas class="globe-canvas" id="globe-canvas" width="380" height="380" aria-label="Interactive dotted 3D globe pinned to Ahmedabad, India"></canvas>
+            <span class="globe-drag-pill" id="globe-drag-pill" aria-hidden="true">Drag</span>
           </article>
           <article class="bento bento-edu-card reveal">
             <p class="kicker">Education</p>
             <h3>Ganpat University</h3>
             <p class="muted">Bachelor of Computer Engineering · CGPA 8.00 / 10.0</p>
             <div class="edu-line-wrap">
-              <div class="edu-line"><span>2020</span><i></i><span>2023</span></div>
+              <div class="edu-track" aria-hidden="true">
+                <span><i></i>2020</span>
+                <span><i></i>2021</span>
+                <span><i></i>2022</span>
+                <span class="is-done"><i></i>2023</span>
+              </div>
               <span class="edu-done">Graduated</span>
             </div>
           </article>
@@ -117,17 +122,24 @@
         <div class="avail-span reveal">
           <div class="avail-span-left">
             <p class="kicker avail-status"><i class="avail-dot" aria-hidden="true"></i> Available for work</p>
-            <h3>Have a vision?<br>Let’s build it <em>together.</em></h3>
+            <h3 class="avail-headline"><span class="is-muted">Have a vision?</span><br>Let’s build it<br><em class="is-muted">together.</em></h3>
             <div class="btn-row">
-              <a class="btn btn-primary btn-light-pill" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a>
-              <a class="btn" href="contact.html">Get in touch →</a>
+              <a class="btn btn-primary btn-light-pill btn-resume-doc" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/></svg> Resume</a>
             </div>
           </div>
           <div class="avail-span-clock">
+            <span class="watch-cutout-halo" aria-hidden="true"></span>
             <div class="clock-face clock-watch-pro" id="ist-watch" role="img" aria-label="Live analog clock in Ahmedabad IST">
-              <span class="watch-bezel-ring"></span>
-              <span class="watch-minute-track"></span>
-              <span class="watch-batons">
+              <span class="watch-step-ring" aria-hidden="true"></span>
+              <span class="watch-bezel-ring" aria-hidden="true"></span>
+              <span class="watch-minute-track" aria-hidden="true"></span>
+              <span class="watch-inner-ring" aria-hidden="true"></span>
+              <span class="watch-gmt-ring" aria-hidden="true">
+                <b style="--g:0">24</b><b style="--g:1">2</b><b style="--g:2">4</b><b style="--g:3">6</b>
+                <b style="--g:4">8</b><b style="--g:5">10</b><b style="--g:6">12</b><b style="--g:7">14</b>
+                <b style="--g:8">16</b><b style="--g:9">18</b><b style="--g:10">20</b><b style="--g:11">22</b>
+              </span>
+              <span class="watch-batons" aria-hidden="true">
                 <i class="baton-double" style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i>
                 <i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
                 <i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
@@ -141,6 +153,7 @@
                 <strong id="ist-date">31</strong>
               </span>
               <span class="watch-brand">AHMEDABAD<br><em>IST · UTC+5:30</em></span>
+              <span class="hand hand-gmt" id="ist-gmt" aria-hidden="true"></span>
               <span class="hand hand-hour" id="ist-hour"></span>
               <span class="hand hand-min" id="ist-min"></span>
               <span class="hand hand-sec" id="ist-sec"></span>
@@ -149,9 +162,8 @@
             <span class="visually-hidden" id="ist-digital">--:--</span>
           </div>
           <div class="avail-span-right">
-            <p class="serif italic quote-lg">“Thoughtful interfaces. Strong foundations. Real-world delivery.”</p>
+            <p class="serif italic quote-lg">“Build clean. Ship fast.”</p>
             <p class="muted quote-by">— Salman Naghori</p>
-            <div class="chips"><span>English</span><span>Gujarati</span><span>Hindi</span></div>
           </div>
         </div>
         <div class="stats" id="numbers">
@@ -348,9 +360,9 @@
     </div>
   </footer>
   <button class="back-top" type="button" aria-label="Back to top">↑</button>
-  <script src="search-core.js"></script>
-  <script src="awrs.js?v=20261231h"></script>
-  <script src="world-globe.js?v=20261231h"></script>
+  <script src="js/search-core.js"></script>
+  <script src="js/app.js?v=20261231h"></script>
+  <script src="js/world-globe.js?v=20261231h"></script>
   
 </body>
 </html>

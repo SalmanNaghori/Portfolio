@@ -53,20 +53,53 @@
   sheet?.addEventListener('close', () => menuBtn?.setAttribute('aria-expanded', 'false'));
   document.querySelector('.reach-out')?.addEventListener('click', () => { closeMenu(); location.href = `${prefix}contact.html`; });
 
-  // Letter reveal
+  // Letter reveal + magnetic hover wave
   let letterIndex = 0;
+  const heroLetters = [];
   document.querySelectorAll('[data-split-name]').forEach((word) => {
     const text = word.textContent || '';
     const frag = document.createDocumentFragment();
     for (const letter of text) {
       const span = document.createElement('span');
       span.className = 'name-letter';
-      span.textContent = letter;
+      span.dataset.glyph = letter;
       span.style.setProperty('--letter-index', String(letterIndex++));
+      const inner = document.createElement('span');
+      inner.textContent = letter;
+      span.appendChild(inner);
       frag.appendChild(span);
+      heroLetters.push(span);
     }
     word.replaceChildren(frag);
   });
+
+  const heroName = document.querySelector('.hero-name');
+  if (heroName && heroLetters.length && !reduce && window.matchMedia('(hover: hover)').matches) {
+    let hoverRaf = 0;
+    let pointerX = 0;
+    const clearWave = () => {
+      heroLetters.forEach((el) => el.style.setProperty('--hover-p', '0'));
+    };
+    const updateWave = () => {
+      hoverRaf = 0;
+      const radius = Math.max(96, heroName.getBoundingClientRect().width * 0.16);
+      heroLetters.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const center = r.left + r.width / 2;
+        const dist = Math.abs(pointerX - center);
+        const p = Math.exp(-(dist * dist) / (2 * radius * radius * 0.45));
+        el.style.setProperty('--hover-p', p < 0.01 ? '0' : p.toFixed(3));
+      });
+    };
+    heroName.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX;
+      if (!hoverRaf) hoverRaf = requestAnimationFrame(updateWave);
+    }, { passive: true });
+    heroName.addEventListener('pointerleave', () => {
+      if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = 0; }
+      clearWave();
+    });
+  }
 
   // Reveal
   const reveals = document.querySelectorAll('.reveal');
@@ -107,31 +140,84 @@
     } else runCounts();
   }
 
-  // Clock
+  // Clock — mechanical smooth sweep + interactive 3D tilt & specular light
   const digital = document.querySelector('#ist-digital');
   const hourHand = document.querySelector('#ist-hour');
   const minHand = document.querySelector('#ist-min');
   const secHand = document.querySelector('#ist-sec');
+  const gmtHand = document.querySelector('#ist-gmt');
+  const watchEl = document.querySelector('#ist-watch');
+  const dayEl = document.querySelector('#ist-day');
+  const dateEl = document.querySelector('#ist-date');
+  let lastMinuteKey = '';
+  const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const dateFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit' });
   const updateClock = () => {
     if (!digital) return;
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+    const now = new Date();
+    const parts = timeFmt.formatToParts(now);
     const get = (type) => Number(parts.find((p) => p.type === type)?.value || 0);
     const h = get('hour'); const m = get('minute'); const s = get('second');
-    digital.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-    const dayEl = document.querySelector('#ist-day');
-    const dateEl = document.querySelector('#ist-date');
-    const watchEl = document.querySelector('#ist-watch');
-    if (dayEl || dateEl) {
-      const dParts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit' }).formatToParts(new Date());
-      if (dayEl) dayEl.textContent = (dParts.find(p => p.type === 'weekday')?.value || '').toUpperCase();
-      if (dateEl) dateEl.textContent = dParts.find(p => p.type === 'day')?.value || '';
+    const ms = reduce ? 0 : now.getMilliseconds();
+    const secSmooth = s + ms / 1000;
+    const minKey = `${h}:${m}`;
+    if (minKey !== lastMinuteKey) {
+      lastMinuteKey = minKey;
+      digital.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      if (dayEl || dateEl) {
+        const dParts = dateFmt.formatToParts(now);
+        if (dayEl) dayEl.textContent = (dParts.find((p) => p.type === 'weekday')?.value || '').toUpperCase();
+        if (dateEl) dateEl.textContent = dParts.find((p) => p.type === 'day')?.value || '';
+      }
+      if (watchEl) watchEl.setAttribute('aria-label', `Live time in Ahmedabad IST: ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
     }
-    if (watchEl) watchEl.setAttribute('aria-label', `Live time in Ahmedabad IST: ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
-    if (hourHand) hourHand.style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
-    if (minHand) minHand.style.transform = `rotate(${m * 6}deg)`;
-    if (secHand) secHand.style.transform = `rotate(${s * 6}deg)`;
+    if (gmtHand) gmtHand.style.transform = `rotate(${(h + m / 60 + s / 3600) * 15}deg)`;
+    if (hourHand) hourHand.style.transform = `rotate(${(h % 12) * 30 + m * 0.5 + s / 120}deg)`;
+    if (minHand) minHand.style.transform = `rotate(${m * 6 + secSmooth * 0.1}deg)`;
+    if (secHand) secHand.style.transform = `rotate(${secSmooth * 6}deg)`;
   };
-  if (digital) { updateClock(); setInterval(updateClock, reduce ? 30000 : 1000); }
+  if (digital) {
+    updateClock();
+    if (reduce) {
+      setInterval(updateClock, 30000);
+    } else {
+      let watchVisible = true;
+      if ('IntersectionObserver' in window && watchEl) {
+        new IntersectionObserver((entries) => {
+          watchVisible = entries.some((e) => e.isIntersecting);
+        }, { threshold: 0.05 }).observe(watchEl);
+      }
+      const tickWatch = () => {
+        if (watchVisible && !document.hidden) updateClock();
+        requestAnimationFrame(tickWatch);
+      };
+      requestAnimationFrame(tickWatch);
+    }
+  }
+
+  // Interactive 3D tilt + dynamic brushed-steel sheen on watch
+  if (watchEl && !reduce && window.matchMedia('(hover: hover)').matches) {
+    watchEl.addEventListener('pointermove', (e) => {
+      const r = watchEl.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      const ang = (Math.atan2(ny, nx) * 180 / Math.PI) + 90;
+      watchEl.classList.add('is-tilting');
+      watchEl.style.setProperty('--rx', `${(-ny * 14).toFixed(2)}deg`);
+      watchEl.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+      watchEl.style.setProperty('--lx', nx.toFixed(3));
+      watchEl.style.setProperty('--ly', ny.toFixed(3));
+      watchEl.style.setProperty('--ang', `${ang.toFixed(1)}deg`);
+    }, { passive: true });
+    watchEl.addEventListener('pointerleave', () => {
+      watchEl.classList.remove('is-tilting');
+      watchEl.style.setProperty('--rx', '0deg');
+      watchEl.style.setProperty('--ry', '0deg');
+      watchEl.style.setProperty('--lx', '-0.62');
+      watchEl.style.setProperty('--ly', '-0.78');
+      watchEl.style.setProperty('--ang', '-38deg');
+    });
+  }
 
   // GitHub
   const heatmap = document.querySelector('#github-heatmap');

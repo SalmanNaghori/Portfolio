@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { search, matchRanges, excerpt } = require('../search-core.js');
+const { search, matchRanges, excerpt } = require('../js/search-core.js');
 
 const items = [
   { id: 'experience', title: 'Experience', category: 'Experience', body: 'Developed TREX with media uploads.' },
