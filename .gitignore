@@ -1,0 +1,7 @@
+# Local capture/analysis artifacts and one-off helper scripts
+docs/rea/
+tools/
+
+# Local tooling / OS files
+node_modules/
+.DS_Store
