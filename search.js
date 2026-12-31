@@ -59,6 +59,15 @@
       body: textFrom(element, 'p, .skill-chip-list span') || textOf(element.querySelector('div > span'))
     });
   });
+  const extraProjects = [
+    { id: 'project-norsemap', title: 'NorseMap / iViking', category: 'Projects', metadata: 'Maps & heritage Flutter Clean Architecture Maps Firebase', body: 'Developed heritage discovery features including geolocation, map-based navigation, photo submissions and push notifications for a European research initiative.' },
+    { id: 'project-ice2hot', title: 'ICE2HOT', category: 'Projects', metadata: 'Lifestyle & dating Provider Firebase Twilio', body: 'Social discovery and calling application with phone, Google and Apple login, location-based recommendations, push notifications and in-app purchases.' },
+    { id: 'project-hexia', title: 'Hexia', category: 'Projects', metadata: 'Healthcare Flutter BLoC Firebase', body: 'Healthcare and consultations app covering doctor booking, symptom-based suggestions, appointments, medication reminders, video consultations and nearby labs.' },
+    { id: 'project-shareclub', title: 'Shareclub', category: 'Projects', metadata: 'Sustainability Flutter BLoC Firebase Google Maps', body: 'Customer and outlet applications for borrowing and returning reusable cups and containers.' }
+  ];
+  extraProjects.forEach(project => {
+    if (!items.some(item => item.id === project.id)) items.push(project);
+  });
 
   function highlighted(text, query) {
     const fragment = document.createDocumentFragment();

@@ -101,8 +101,9 @@ const startCounters = () => {
   counters.forEach(element => {
     const target = Number(element.dataset.count || 0);
     const decimals = Number(element.dataset.decimals || 0);
+    const suffix = element.dataset.suffix ?? '+';
     if (reduceMotion) {
-      element.textContent = `${target.toFixed(decimals)}+`;
+      element.textContent = `${target.toFixed(decimals)}${suffix}`;
       return;
     }
     const start = performance.now();
@@ -110,7 +111,7 @@ const startCounters = () => {
     const frame = now => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = `${(target * eased).toFixed(decimals)}+`;
+      element.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
       if (progress < 1) window.requestAnimationFrame(frame);
     };
     window.requestAnimationFrame(frame);

@@ -1,6 +1,6 @@
 # Salman Naghori — Flutter Developer Portfolio
 
-My portfolio showcases 3.6+ years of Flutter development experience, selected projects, technical skills and professional achievements.
+My portfolio showcases 4 years of Flutter development experience, selected projects, technical skills and professional achievements.
 
 **Live website:** https://salmannaghori.github.io/Portfolio/
 
