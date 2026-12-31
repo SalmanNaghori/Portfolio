@@ -1,156 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdfc">
-  <meta name="description" content="imin — Activity Discovery case study: social activity platform to create and join events with real-time chat, Google Maps, and interest-based recommendations.">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="imin — Activity Discovery | Salman Naghori — Flutter Developer">
-  <meta property="og:description" content="Built with Flutter, BLoC, Socket.IO, Google Maps, Node.js, and Mixpanel.">
-  <title>imin — Activity Discovery | Salman Naghori</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Activity discovery with events, real-time chat, maps, recommendations, and analytics.">
+  <title>imin | Salman Naghori</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261029-search-1">
-  <link rel="stylesheet" href="../projects.css?v=20261231-2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../awrs.css?v=20261231g">
 </head>
-<body class="subpage" data-theme="imin">
+<body data-root="../">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="../index.html" aria-label="Salman Naghori, home"><span class="brand-mark">SN<span>.</span></span><span class="brand-name">Salman Naghori</span></a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../projects.html" aria-current="page">Projects</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#wall">The Wall</a>
-        <a href="../index.html#contact">Contact</a>
-      </nav>
-      <a class="subpage-back-link" href="../projects.html">← All projects</a>
-    </div>
+  <header class="desktop-bar" aria-label="Primary navigation">
+    <a class="desk-logo" href="../index.html" aria-label="Salman Naghori, home">SN<span>.</span></a>
+    <nav class="desk-pill" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../wall.html">The Wall</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="desk-cmd menu-toggle" type="button" aria-label="Open menu and search" aria-controls="site-menu" aria-expanded="false">⌘</button>
   </header>
-
+  <nav class="pill-nav" aria-label="Mobile menu">
+    <span class="nav-greeting"><span aria-hidden="true">☾</span> <span>Good evening</span></span>
+    <a class="nav-logo" href="../index.html">SN<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
+  </nav>
+  <dialog class="menu-sheet" id="site-menu" aria-labelledby="menu-title">
+    <h2 id="menu-title" class="visually-hidden">Site menu</h2>
+    <div class="menu-toolbar">
+      <label class="menu-search"><span aria-hidden="true">⌕</span><input id="menu-search-input" type="search" placeholder="Search the site…" aria-label="Search pages, projects and skills"></label>
+      <button class="reach-out" type="button">Reach out</button>
+      <button class="theme-toggle-btn" type="button" aria-pressed="false">Light mode</button>
+      <button class="menu-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <p class="search-status" id="search-status" role="status"></p>
+    <div class="search-scopes" role="group" aria-label="Search in">
+      <button type="button" data-search-scope="All" aria-pressed="true">All</button>
+      <button type="button" data-search-scope="Projects" aria-pressed="false">Projects</button>
+      <button type="button" data-search-scope="Skills" aria-pressed="false">Skills</button>
+      <button type="button" data-search-scope="Experience" aria-pressed="false">Experience</button>
+    </div>
+    <div id="search-start">
+      <p class="command-label">Suggested</p>
+      <div class="search-suggestions">
+        <button type="button" data-search-query="offline">Offline</button>
+        <button type="button" data-search-query="Flutter">Flutter</button>
+        <button type="button" data-search-query="TREX">TREX</button>
+      </div>
+      <p class="menu-label">Pages</p>
+      <div class="menu-grid"><a href="../index.html">Home</a>
+<a href="../projects.html" aria-current="page">Projects</a>
+<a href="../wall.html">The Wall</a>
+<a href="../contact.html">Contact</a></div>
+      <p class="menu-label">Connect</p>
+      <div class="menu-grid menu-connect">
+        <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:salmannaghori@gmail.com">Email ↗</a>
+        <a href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+      </div>
+      <p class="menu-label">Legal</p>
+      <div class="menu-legal">
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Terms of use</a>
+      </div>
+    </div>
+    <div id="search-results" hidden></div>
+    <div class="search-empty" id="search-empty" hidden>
+      <h3>No matches yet</h3>
+      <p>Try fewer words or search All.</p>
+      <button type="button" id="search-reset">Reset search</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="search-index">[{"id": "home", "title": "Home", "category": "Pages", "href": "index.html", "body": "Salman Naghori Flutter Developer"}, {"id": "projects", "title": "Projects", "category": "Pages", "href": "projects.html", "body": "Store-live Flutter apps"}, {"id": "wall", "title": "The Wall", "category": "Pages", "href": "wall.html", "body": "Visitor notes and drawings"}, {"id": "contact", "title": "Contact", "category": "Pages", "href": "contact.html", "body": "Email LinkedIn GitHub"}, {"id": "about", "title": "About me", "category": "Pages", "href": "index.html#about", "body": "Ahmedabad Ganpat University"}, {"id": "experience", "title": "Experience", "category": "Experience", "href": "index.html#experience", "body": "Impero IT Services Flutter Developer 9+ production apps"}, {"id": "skills", "title": "My stack", "category": "Skills", "href": "index.html#skills", "body": "Flutter Dart BLoC Firebase ObjectBox REST Google Maps"}, {"id": "skill-data", "title": "Data & Device Features", "category": "Skills", "href": "index.html#skill-data", "body": "ObjectBox Hive Offline Caching Google Maps PDF"}, {"id": "project-trex", "title": "TREX", "category": "Projects", "href": "projects/trex.html", "metadata": "Flutter Cubit REST APIs FCM AWS S3", "body": "Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports. TREX is a travel app for recommendations from friends, trip planning, and shared itineraries. Social post imports from Instagram and TikTok run in a non-blocking flow so people can keep using the app while media is processed."}, {"id": "project-hajinaji", "title": "HajiNaji", "category": "Projects", "href": "projects/hajinaji.html", "metadata": "Flutter BLoC ObjectBox Firebase Auth PDF", "body": "Digital library with 350+ religious books, search, audio, PDF reading, and offline ObjectBox caching. HajiNaji is a digital reading platform with 350+ religious books, search, offline reading, audio features, and a PDF viewer. Previously fetched books are served from ObjectBox so repeat visits do not repeat the same API calls."}, {"id": "project-crackit", "title": "CrackIt", "category": "Projects", "href": "projects/crackit.html", "metadata": "Flutter BLoC Firebase Dio GetIt", "body": "Exam prep with practice tests, mock exams, learning paths, progress analytics, reminders, and subscriptions. CrackIt is an exam preparation app with practice tests, mock exams, learning paths, progress analytics, reminders, and premium content."}, {"id": "project-imin", "title": "imin", "category": "Projects", "href": "projects/imin.html", "metadata": "Flutter BLoC Socket.IO Google Maps Mixpanel", "body": "Activity discovery with events, real-time chat, maps, recommendations, and analytics. imin is a social activity platform to create and join events, with real-time chat, map search, location features, interest-based recommendations, and event analytics."}, {"id": "project-norsemap", "title": "NorseMap / iViking", "category": "Projects", "href": "projects/norsemap-iviking.html", "metadata": "Flutter Clean Architecture Firebase Dio Maps", "body": "Viking heritage mapping with geolocation, photo submissions, archive access, and offline request queuing. NorseMap / iViking is a Viking heritage mapping app for a European research initiative, with map navigation, geolocation, photo submissions, push notifications, public archive access, and offline request queuing."}, {"id": "project-hexia", "title": "Hexia", "category": "Projects", "href": "projects/hexia.html", "metadata": "Flutter BLoC PHP REST APIs Firebase Zego", "body": "Healthcare app for doctor booking, symptoms, reminders, video consultations, and nearby labs. Hexia is a healthcare app for doctor consultation booking, symptom-based suggestions, appointments, medication reminders, video consultations, and nearby labs."}]</script>
+  
   <main id="main">
-    <section class="detail-hero">
-      <div class="container">
-        <nav class="projects-breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="../projects.html">Projects</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">imin</span>
-        </nav>
-
-        <div class="detail-hero-grid">
-          <div>
-            <div class="detail-kicker-row">
-              <span class="detail-number-badge">04 / 09</span>
-              <span class="detail-type-badge">Real-time social</span>
-            </div>
-            <h1 class="detail-title">imin — Activity Discovery</h1>
-            <p class="detail-overview">Social activity platform to create and join events, with real-time chat, map search, location features, interest-based recommendations, and event analytics.</p>
-            <div class="detail-store-row">
-              <a class="store-btn store-btn-primary" href="https://play.google.com/store/apps/details?id=com.iminapp&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="imin on Google Play">Google Play <span aria-hidden="true">↗</span></a>
-              <a class="store-btn" href="https://apps.apple.com/it/app/imin-irl-activities-friends/id6738836349?l=en-GB" target="_blank" rel="noopener noreferrer" aria-label="imin on the App Store">App Store <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <aside class="detail-meta-card" aria-label="Project summary">
-            <dl class="detail-meta-list">
-              <div class="detail-meta-item">
-                <dt>My role</dt>
-                <dd>Flutter Developer in a team</dd>
-              </div>
-              <div class="detail-meta-item">
-                <dt>Team</dt>
-                <dd>2 other Flutter developers, 2 backend</dd>
-              </div>
-              <div class="detail-meta-item">
-                <dt>Platforms</dt>
-                <dd>Android &amp; iOS</dd>
-              </div>
-            </dl>
-          </aside>
+    <section class="case-hero wrap">
+      <a class="back-link" href="../projects.html">← All projects</a>
+      <div class="case-hero-grid">
+        <div>
+          <div class="case-title-row"><img class="app-icon" src="../assets/projects/imin/icon.jpg" alt=""><h1 class="page-title">imin</h1></div>
+          <p class="lead">Activity discovery with events, real-time chat, maps, recommendations, and analytics.</p>
+          <div class="store-pills"><a href="https://play.google.com/store/apps/details?id=com.iminapp&hl=en" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a href="https://apps.apple.com/it/app/imin-irl-activities-friends/id6738836349" target="_blank" rel="noopener noreferrer">App Store ↗</a></div>
+          <p class="muted">Team: 2 other Flutter developers, 2 backend</p>
         </div>
+        <div class="mock-well">
+      <img class="shot side left" src="../assets/projects/imin/shot-2.jpg" alt="">
+      <img class="shot" src="../assets/projects/imin/shot-1.jpg" alt="">
+      <img class="shot side right" src="../assets/projects/imin/shot-3.jpg" alt="">
+    </div>
+      </div>
+      <div class="case-meta">
+        <div><span>Type</span><strong>Multiplatform app</strong></div>
+        <div><span>Platforms</span><strong>Android & iOS</strong></div>
+        <div><span>Role</span><strong>Flutter Developer in a team</strong></div>
       </div>
     </section>
-
-    <div class="container detail-body">
-      <section class="detail-section detail-reveal" aria-labelledby="features-heading">
-        <div class="detail-section-head">
-          <span class="detail-eyebrow">Key features</span>
-          <h2 id="features-heading">What imin supports</h2>
-        </div>
-        <ul class="feature-grid">
-          <li class="feature-item">Create and join events</li>
-          <li class="feature-item">Activity discovery</li>
-          <li class="feature-item">Real-time chat</li>
-          <li class="feature-item">Map search and location features</li>
-          <li class="feature-item">Interest-based recommendations</li>
-          <li class="feature-item">Event analytics</li>
-        </ul>
-      </section>
-
-      <section class="detail-section detail-reveal" aria-labelledby="tech-heading">
-        <div class="detail-section-head">
-          <span class="detail-eyebrow">Tech used</span>
-          <h2 id="tech-heading">Stack in this project</h2>
-        </div>
-        <dl class="tech-grid">
-          <div class="tech-card">
-            <dt>Flutter</dt>
-            <dd>Mobile app development for Android and iOS.</dd>
-          </div>
-          <div class="tech-card">
-            <dt>BLoC</dt>
-            <dd>State management across discovery and chat features.</dd>
-          </div>
-          <div class="tech-card">
-            <dt>Socket.IO</dt>
-            <dd>Real-time chat and communication.</dd>
-          </div>
-          <div class="tech-card">
-            <dt>Google Maps</dt>
-            <dd>Map search and location features.</dd>
-          </div>
-          <div class="tech-card">
-            <dt>Node.js</dt>
-            <dd>Backend APIs.</dd>
-          </div>
-          <div class="tech-card">
-            <dt>Mixpanel</dt>
-            <dd>Event analytics.</dd>
-          </div>
-        </dl>
-      </section>
-
-      <nav class="project-pager" aria-label="Project navigation">
-        <a class="pager-link" href="crackit.html">
-          <span class="pager-label">← Previous project</span>
-          <span class="pager-title">03 · CrackIt</span>
-        </a>
-        <a class="pager-link pager-next" href="norsemap-iviking.html">
-          <span class="pager-label">Next project →</span>
-          <span class="pager-title">05 · NorseMap / iViking</span>
-        </a>
-      </nav>
-    </div>
+    <section class="section wrap">
+      <h2>Overview</h2>
+      <p class="lead">imin is a social activity platform to create and join events, with real-time chat, map search, location features, interest-based recommendations, and event analytics.</p>
+      <p class="muted">Discovery, chat, and maps sit in one Flutter client, with Socket.IO for live conversation.</p>
+    </section>
+    <section class="section wrap">
+      <h2>Core features</h2>
+      <ol class="feature-list"><li><span>01</span><span>Create and join events</span></li><li><span>02</span><span>Activity discovery</span></li><li><span>03</span><span>Real-time chat</span></li><li><span>04</span><span>Map search and location features</span></li><li><span>05</span><span>Interest-based recommendations</span></li><li><span>06</span><span>Event analytics</span></li></ol>
+    </section>
+    <section class="section wrap">
+      <h2>Built with</h2>
+      <div class="chips"><span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">Socket.IO</span><span class="tag">Google Maps</span><span class="tag">Node.js</span><span class="tag">Mixpanel</span></div>
+    </section>
+    <section class="section wrap" data-slideshow>
+              <h2>Screenshots</h2>
+              <div class="slideshow-stage"><img src="../assets/projects/imin/shot-1.jpg" alt="imin screenshot 1"><img src="../assets/projects/imin/shot-2.jpg" alt="imin screenshot 2"><img src="../assets/projects/imin/shot-3.jpg" alt="imin screenshot 3"><img src="../assets/projects/imin/shot-4.jpg" alt="imin screenshot 4"><img src="../assets/projects/imin/shot-5.jpg" alt="imin screenshot 5"><img src="../assets/projects/imin/shot-6.jpg" alt="imin screenshot 6"></div>
+              <div class="slide-meta"><span data-slide-label>01/06</span><span><button type="button" data-slide-prev>Prev</button> <button type="button" data-slide-pause>Pause slideshow</button> <button type="button" data-slide-next>Next</button></span></div>
+            </section>
+    <nav class="pager wrap" aria-label="Project navigation"><a href="crackit.html">← CrackIt</a><a href="norsemap-iviking.html">NorseMap / iViking →</a></nav>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main">
-      <div class="footer-intro"><span class="footer-monogram">SN<span>.</span></span><p>Flutter Developer building thoughtful mobile experiences from architecture to release.</p></div>
-      <div class="footer-column"><strong>EXPLORE</strong><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../projects.html">All projects</a><a href="../index.html#skills">Expertise</a><a href="../index.html#wall">The Wall</a></div>
-      <div class="footer-column"><strong>CONNECT</strong><a href="mailto:salmannaghori@gmail.com">Email</a><a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <div class="wrap">
+      <p class="serif italic">Thoughtful interfaces. Strong foundations. Real-world delivery.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
+        <a href="mailto:salmannaghori@gmail.com" aria-label="Email">@</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Salman Naghori</span>
+        <span><a href="../privacy.html">Privacy policy</a> · <a href="../terms.html">Terms of use</a></span>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© 2026 Salman Naghori. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
   </footer>
-
-  <script src="../projects.js?v=20261231-2"></script>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../search-core.js"></script>
+  <script src="../awrs.js?v=20261231g"></script>
+  
 </body>
 </html>

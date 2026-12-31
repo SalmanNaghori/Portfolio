@@ -56,7 +56,7 @@ function startStaticServer(dir, port) {
   fs.mkdirSync(screenshotsDir, { recursive: true });
 
   try {
-    await page.goto(`http://127.0.0.1:${port}`);
+    await page.goto(`http://127.0.0.1:${port}/wall.html`);
 
     // Verify Wall Section exists
     const wallSection = page.locator('#wall');

@@ -1,194 +1,167 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdfc">
-  <meta name="description" content="Explore all 9 production Flutter projects by Salman Naghori — travel, digital libraries, exam prep, real-time social, heritage maps, eReaders, dating, healthcare, and sustainability.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Projects | Salman Naghori — Flutter Developer">
-  <meta property="og:description" content="A numbered index of 9 Flutter applications shipped across mobile and Windows platforms.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Store-live Flutter projects by Salman Naghori.">
   <title>Projects | Salman Naghori</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261029-search-1">
-  <link rel="stylesheet" href="projects.css?v=20261231-1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="awrs.css?v=20261231g">
 </head>
-<body class="subpage">
+<body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Salman Naghori, home"><span class="brand-mark">SN<span>.</span></span><span class="brand-name">Salman Naghori</span></a>
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="projects.html" aria-current="page">Projects</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#wall">The Wall</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <a class="subpage-back-link" href="index.html">← Back to home</a>
-    </div>
+  <header class="desktop-bar" aria-label="Primary navigation">
+    <a class="desk-logo" href="index.html" aria-label="Salman Naghori, home">SN<span>.</span></a>
+    <nav class="desk-pill" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="wall.html">The Wall</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="desk-cmd menu-toggle" type="button" aria-label="Open menu and search" aria-controls="site-menu" aria-expanded="false">⌘</button>
   </header>
-
+  <nav class="pill-nav" aria-label="Mobile menu">
+    <span class="nav-greeting"><span aria-hidden="true">☾</span> <span>Good evening</span></span>
+    <a class="nav-logo" href="index.html">SN<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
+  </nav>
+  <dialog class="menu-sheet" id="site-menu" aria-labelledby="menu-title">
+    <h2 id="menu-title" class="visually-hidden">Site menu</h2>
+    <div class="menu-toolbar">
+      <label class="menu-search"><span aria-hidden="true">⌕</span><input id="menu-search-input" type="search" placeholder="Search the site…" aria-label="Search pages, projects and skills"></label>
+      <button class="reach-out" type="button">Reach out</button>
+      <button class="theme-toggle-btn" type="button" aria-pressed="false">Light mode</button>
+      <button class="menu-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <p class="search-status" id="search-status" role="status"></p>
+    <div class="search-scopes" role="group" aria-label="Search in">
+      <button type="button" data-search-scope="All" aria-pressed="true">All</button>
+      <button type="button" data-search-scope="Projects" aria-pressed="false">Projects</button>
+      <button type="button" data-search-scope="Skills" aria-pressed="false">Skills</button>
+      <button type="button" data-search-scope="Experience" aria-pressed="false">Experience</button>
+    </div>
+    <div id="search-start">
+      <p class="command-label">Suggested</p>
+      <div class="search-suggestions">
+        <button type="button" data-search-query="offline">Offline</button>
+        <button type="button" data-search-query="Flutter">Flutter</button>
+        <button type="button" data-search-query="TREX">TREX</button>
+      </div>
+      <p class="menu-label">Pages</p>
+      <div class="menu-grid"><a href="index.html">Home</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="wall.html">The Wall</a>
+<a href="contact.html">Contact</a></div>
+      <p class="menu-label">Connect</p>
+      <div class="menu-grid menu-connect">
+        <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:salmannaghori@gmail.com">Email ↗</a>
+        <a href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+      </div>
+      <p class="menu-label">Legal</p>
+      <div class="menu-legal">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+    </div>
+    <div id="search-results" hidden></div>
+    <div class="search-empty" id="search-empty" hidden>
+      <h3>No matches yet</h3>
+      <p>Try fewer words or search All.</p>
+      <button type="button" id="search-reset">Reset search</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="search-index">[{"id": "home", "title": "Home", "category": "Pages", "href": "index.html", "body": "Salman Naghori Flutter Developer"}, {"id": "projects", "title": "Projects", "category": "Pages", "href": "projects.html", "body": "Store-live Flutter apps"}, {"id": "wall", "title": "The Wall", "category": "Pages", "href": "wall.html", "body": "Visitor notes and drawings"}, {"id": "contact", "title": "Contact", "category": "Pages", "href": "contact.html", "body": "Email LinkedIn GitHub"}, {"id": "about", "title": "About me", "category": "Pages", "href": "index.html#about", "body": "Ahmedabad Ganpat University"}, {"id": "experience", "title": "Experience", "category": "Experience", "href": "index.html#experience", "body": "Impero IT Services Flutter Developer 9+ production apps"}, {"id": "skills", "title": "My stack", "category": "Skills", "href": "index.html#skills", "body": "Flutter Dart BLoC Firebase ObjectBox REST Google Maps"}, {"id": "skill-data", "title": "Data & Device Features", "category": "Skills", "href": "index.html#skill-data", "body": "ObjectBox Hive Offline Caching Google Maps PDF"}, {"id": "project-trex", "title": "TREX", "category": "Projects", "href": "projects/trex.html", "metadata": "Flutter Cubit REST APIs FCM AWS S3", "body": "Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports. TREX is a travel app for recommendations from friends, trip planning, and shared itineraries. Social post imports from Instagram and TikTok run in a non-blocking flow so people can keep using the app while media is processed."}, {"id": "project-hajinaji", "title": "HajiNaji", "category": "Projects", "href": "projects/hajinaji.html", "metadata": "Flutter BLoC ObjectBox Firebase Auth PDF", "body": "Digital library with 350+ religious books, search, audio, PDF reading, and offline ObjectBox caching. HajiNaji is a digital reading platform with 350+ religious books, search, offline reading, audio features, and a PDF viewer. Previously fetched books are served from ObjectBox so repeat visits do not repeat the same API calls."}, {"id": "project-crackit", "title": "CrackIt", "category": "Projects", "href": "projects/crackit.html", "metadata": "Flutter BLoC Firebase Dio GetIt", "body": "Exam prep with practice tests, mock exams, learning paths, progress analytics, reminders, and subscriptions. CrackIt is an exam preparation app with practice tests, mock exams, learning paths, progress analytics, reminders, and premium content."}, {"id": "project-imin", "title": "imin", "category": "Projects", "href": "projects/imin.html", "metadata": "Flutter BLoC Socket.IO Google Maps Mixpanel", "body": "Activity discovery with events, real-time chat, maps, recommendations, and analytics. imin is a social activity platform to create and join events, with real-time chat, map search, location features, interest-based recommendations, and event analytics."}, {"id": "project-norsemap", "title": "NorseMap / iViking", "category": "Projects", "href": "projects/norsemap-iviking.html", "metadata": "Flutter Clean Architecture Firebase Dio Maps", "body": "Viking heritage mapping with geolocation, photo submissions, archive access, and offline request queuing. NorseMap / iViking is a Viking heritage mapping app for a European research initiative, with map navigation, geolocation, photo submissions, push notifications, public archive access, and offline request queuing."}, {"id": "project-hexia", "title": "Hexia", "category": "Projects", "href": "projects/hexia.html", "metadata": "Flutter BLoC PHP REST APIs Firebase Zego", "body": "Healthcare app for doctor booking, symptoms, reminders, video consultations, and nearby labs. Hexia is a healthcare app for doctor consultation booking, symptom-based suggestions, appointments, medication reminders, video consultations, and nearby labs."}]</script>
+  
   <main id="main">
-    <section class="projects-hero">
-      <div class="container">
-        <nav class="projects-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Projects</span>
-        </nav>
-        <p class="section-kicker">All shipped work</p>
-        <h1>Nine products,<br><em>one engineering craft.</em></h1>
-        <p class="projects-hero-lead">A numbered index of production Flutter applications I contributed to as a Flutter Developer inside cross-functional teams. Open any project for the overview, my role, flow, key features, tech used, and store links.</p>
-        <div class="projects-meta-row">
-          <span class="projects-pill">09 Projects</span>
-          <span class="projects-pill">Android · iOS · Windows</span>
-          <span class="projects-pill">Team contributions</span>
-        </div>
-      </div>
+    <section class="page-hero wrap">
+      <h1 class="page-title">Things I’ve <em>built.</em></h1>
+      <p class="lead">Store-live Flutter applications I contributed to as a Flutter Developer inside cross-functional teams.</p>
     </section>
-
-    <section class="projects-list-section" aria-label="Projects list">
-      <div class="container">
-        <ol class="projects-list">
-          <li class="project-row" data-theme="trex">
-            <span class="row-number" aria-hidden="true">01</span>
-            <div class="row-main">
-              <span class="row-type">Travel &amp; content</span>
-              <h2 class="row-title">TREX</h2>
-              <p class="row-desc">Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>Cubit</span><span>REST APIs</span><span>FCM</span><span>AWS S3</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/trex.html" aria-label="Open TREX project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="hajinaji">
-            <span class="row-number" aria-hidden="true">02</span>
-            <div class="row-main">
-              <span class="row-type">Digital library</span>
-              <h2 class="row-title">HajiNaji</h2>
-              <p class="row-desc">Digital library with 350+ religious books, search, audio features, PDF reading, and offline ObjectBox caching.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>BLoC</span><span>ObjectBox</span><span>Firebase Auth</span><span>PHP REST API</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/hajinaji.html" aria-label="Open HajiNaji project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="crackit">
-            <span class="row-number" aria-hidden="true">03</span>
-            <div class="row-main">
-              <span class="row-type">Exam preparation</span>
-              <h2 class="row-title">CrackIt</h2>
-              <p class="row-desc">Exam prep app with practice tests, mock exams, learning paths, progress analytics, reminders, and premium subscriptions.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>BLoC</span><span>Firebase</span><span>Dio</span><span>GetIt</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/crackit.html" aria-label="Open CrackIt project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="imin">
-            <span class="row-number" aria-hidden="true">04</span>
-            <div class="row-main">
-              <span class="row-type">Real-time social</span>
-              <h2 class="row-title">imin — Activity Discovery</h2>
-              <p class="row-desc">Social activity platform to create and join events with real-time chat, location features, and interest-based recommendations.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>BLoC</span><span>Socket.IO</span><span>Google Maps</span><span>Mixpanel</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/imin.html" aria-label="Open imin project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="norsemap-iviking">
-            <span class="row-number" aria-hidden="true">05</span>
-            <div class="row-main">
-              <span class="row-type">Maps &amp; heritage</span>
-              <h2 class="row-title">NorseMap / iViking</h2>
-              <p class="row-desc">Viking heritage mapping app with geolocation, photo submissions, public archive browsing, and offline request queuing.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>Clean Architecture</span><span>Firebase</span><span>Dio</span><span>Maps</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/norsemap-iviking.html" aria-label="Open NorseMap / iViking project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="educational-ereader">
-            <span class="row-number" aria-hidden="true">06</span>
-            <div class="row-main">
-              <span class="row-type">Digital learning</span>
-              <h2 class="row-title">Educational eReader</h2>
-              <p class="row-desc">Private cross-platform reading app with offline downloads, PDF rendering, rich-text editing, and text-to-speech.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>BLoC</span><span>Hive</span><span>Dio</span><span>PDF</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/educational-ereader.html" aria-label="Open Educational eReader project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="ice2hot">
-            <span class="row-number" aria-hidden="true">07</span>
-            <div class="row-main">
-              <span class="row-type">Social discovery &amp; calling</span>
-              <h2 class="row-title">ICE2HOT</h2>
-              <p class="row-desc">Lifestyle and dating app with social discovery, location-based recommendations, push notifications, and audio/video calls.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>Provider</span><span>Firebase</span><span>Twilio</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/ice2hot.html" aria-label="Open ICE2HOT project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="hexia">
-            <span class="row-number" aria-hidden="true">08</span>
-            <div class="row-main">
-              <span class="row-type">Healthcare &amp; consultations</span>
-              <h2 class="row-title">Hexia</h2>
-              <p class="row-desc">Healthcare app for doctor booking, symptom-based suggestions, medication reminders, video consultations, and nearby labs.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>BLoC</span><span>PHP REST APIs</span><span>Firebase</span><span>Zego</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/hexia.html" aria-label="Open Hexia project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-
-          <li class="project-row" data-theme="shareclub">
-            <span class="row-number" aria-hidden="true">09</span>
-            <div class="row-main">
-              <span class="row-type">Customer &amp; outlet applications</span>
-              <h2 class="row-title">Shareclub</h2>
-              <p class="row-desc">Platform to borrow and return reusable cups and containers with separate customer and outlet apps.</p>
-              <div class="row-tags">
-                <span>Flutter</span><span>BLoC</span><span>Firebase Auth</span><span>Google Maps</span><span>PHP REST API</span>
-              </div>
-            </div>
-            <a class="row-open" href="projects/shareclub.html" aria-label="Open Shareclub project details">Open <span aria-hidden="true">↗</span></a>
-          </li>
-        </ol>
-
-        <p class="projects-footnote">All project work reflects my contributions as a Flutter Developer within development teams. Store availability may vary by region.</p>
-      </div>
-    </section>
+    <section class="wrap gallery"><article class="gallery-card" id="project-trex">
+          <div class="card-top"><span>01</span><span>MULTIPLATFORM APP</span><span>Travel & content</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/trex/icon.jpg" alt=""><h2>TREX</h2><a class="open-btn" href="projects/trex.html" aria-label="Open TREX">↗</a></div>
+          <p class="muted">Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports.</p>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/trex/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/trex/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/trex/shot-3.jpg" alt="">
+    </div>
+          <div class="chips"><span>Flutter</span><span>Cubit</span><span>REST APIs</span><span>FCM</span><span>AWS S3</span></div>
+        </article><article class="gallery-card" id="project-hajinaji">
+          <div class="card-top"><span>02</span><span>MULTIPLATFORM APP</span><span>Digital library</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/hajinaji/icon.jpg" alt=""><h2>HajiNaji</h2><a class="open-btn" href="projects/hajinaji.html" aria-label="Open HajiNaji">↗</a></div>
+          <p class="muted">Digital library with 350+ religious books, search, audio, PDF reading, and offline ObjectBox caching.</p>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/hajinaji/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/hajinaji/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/hajinaji/shot-3.jpg" alt="">
+    </div>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>ObjectBox</span><span>Firebase Auth</span><span>PDF</span></div>
+        </article><article class="gallery-card" id="project-crackit">
+          <div class="card-top"><span>03</span><span>MULTIPLATFORM APP</span><span>Exam preparation</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/crackit/icon.jpg" alt=""><h2>CrackIt</h2><a class="open-btn" href="projects/crackit.html" aria-label="Open CrackIt">↗</a></div>
+          <p class="muted">Exam prep with practice tests, mock exams, learning paths, progress analytics, reminders, and subscriptions.</p>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/crackit/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/crackit/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/crackit/shot-3.jpg" alt="">
+    </div>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>Firebase</span><span>Dio</span><span>GetIt</span></div>
+        </article><article class="gallery-card" id="project-imin">
+          <div class="card-top"><span>04</span><span>MULTIPLATFORM APP</span><span>Real-time social</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/imin/icon.jpg" alt=""><h2>imin</h2><a class="open-btn" href="projects/imin.html" aria-label="Open imin">↗</a></div>
+          <p class="muted">Activity discovery with events, real-time chat, maps, recommendations, and analytics.</p>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/imin/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/imin/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/imin/shot-3.jpg" alt="">
+    </div>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>Socket.IO</span><span>Google Maps</span><span>Mixpanel</span></div>
+        </article><article class="gallery-card" id="project-norsemap">
+          <div class="card-top"><span>05</span><span>MULTIPLATFORM APP</span><span>Maps & heritage</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/norsemap/icon.jpg" alt=""><h2>NorseMap / iViking</h2><a class="open-btn" href="projects/norsemap-iviking.html" aria-label="Open NorseMap / iViking">↗</a></div>
+          <p class="muted">Viking heritage mapping with geolocation, photo submissions, archive access, and offline request queuing.</p>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/norsemap/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/norsemap/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/norsemap/shot-3.jpg" alt="">
+    </div>
+          <div class="chips"><span>Flutter</span><span>Clean Architecture</span><span>Firebase</span><span>Dio</span><span>Maps</span></div>
+        </article><article class="gallery-card" id="project-hexia">
+          <div class="card-top"><span>06</span><span>MOBILE APP</span><span>Healthcare</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/hexia/icon.jpg" alt=""><h2>Hexia</h2><a class="open-btn" href="projects/hexia.html" aria-label="Open Hexia">↗</a></div>
+          <p class="muted">Healthcare app for doctor booking, symptoms, reminders, video consultations, and nearby labs.</p>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/hexia/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/hexia/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/hexia/shot-3.jpg" alt="">
+    </div>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>PHP REST APIs</span><span>Firebase</span><span>Zego</span></div>
+        </article></section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-main">
-      <div class="footer-intro"><span class="footer-monogram">SN<span>.</span></span><p>Flutter Developer building thoughtful mobile experiences from architecture to release.</p></div>
-      <div class="footer-column"><strong>EXPLORE</strong><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="projects.html">All projects</a><a href="index.html#skills">Expertise</a><a href="index.html#wall">The Wall</a></div>
-      <div class="footer-column"><strong>CONNECT</strong><a href="mailto:salmannaghori@gmail.com">Email</a><a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <div class="wrap">
+      <p class="serif italic">Thoughtful interfaces. Strong foundations. Real-world delivery.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
+        <a href="mailto:salmannaghori@gmail.com" aria-label="Email">@</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Salman Naghori</span>
+        <span><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></span>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© 2026 Salman Naghori. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
   </footer>
-
-  <script src="projects.js?v=20261231-1"></script>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <script src="search-core.js"></script>
+  <script src="awrs.js?v=20261231g"></script>
+  
 </body>
 </html>

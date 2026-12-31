@@ -3,440 +3,354 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08070a">
-  <meta name="description" content="Salman Naghori is a Flutter Developer with 4 years of experience, 9+ production apps and 50+ API integrations. Explore real Flutter case studies, architecture, performance optimization and store releases.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Salman Naghori | Flutter Developer">
-  <meta property="og:description" content="4 years. 9+ shipped Flutter apps. Case studies in background workflows, offline caching, APIs and production delivery.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Salman Naghori is a Flutter Developer with 4 years of experience. Explore store-live Flutter case studies, architecture, and production delivery.">
   <title>Salman Naghori | Flutter Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261029-search-1">
-  <link rel="stylesheet" href="projects.css?v=20261231-1">
-  <link rel="stylesheet" href="search.css?v=20261029-search-1">
-  <link rel="stylesheet" href="wall.css?v=20261029-1">
-  <link rel="stylesheet" href="theme.css?v=20261231-1">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="awrs.css?v=20261231g">
 </head>
-<body>
+<body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="edge-scroll-track" aria-hidden="true"><span class="edge-scroll-thumb"></span></div>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Salman Naghori, home"><span class="brand-mark">SN<span>.</span></span><span class="brand-name">Salman Naghori</span></a>
-      <div class="header-status"><span class="status-dot"></span><span>Available for Flutter opportunities</span></div>
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <a href="#home">Home</a>
-        <a href="#work">Projects</a>
-        <a href="#wall">The Wall</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="menu-toggle command-trigger" type="button" aria-label="Search portfolio and navigation" aria-controls="command-palette" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><span aria-hidden="true">⌕</span><span class="menu-word">Search</span></button>
-    </div>
+  <header class="desktop-bar" aria-label="Primary navigation">
+    <a class="desk-logo" href="index.html" aria-label="Salman Naghori, home">SN<span>.</span></a>
+    <nav class="desk-pill" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="wall.html">The Wall</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="desk-cmd menu-toggle" type="button" aria-label="Open menu and search" aria-controls="site-menu" aria-expanded="false">⌘</button>
   </header>
-  <dialog class="command-overlay" id="command-palette" aria-labelledby="command-title">
-    <div class="command-panel">
-      <div class="search-heading"><div><p class="search-eyebrow">EXPLORE THE PORTFOLIO</p><h2 id="command-title">Find something good.</h2></div><div class="command-heading-actions"><button type="button" class="theme-toggle-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme"><span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-label">Light</span></button><button type="button" class="command-close" data-close-palette aria-label="Close search">Esc <span aria-hidden="true">✕</span></button></div></div>
-      <div class="command-toolbar">
-        <div class="command-search"><span aria-hidden="true">⌕</span><input id="command-input" type="search" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Search projects, skills, experience…" aria-label="Search portfolio" aria-controls="search-results" aria-describedby="search-help" autofocus><button type="button" class="search-clear" id="search-clear" aria-label="Clear search text" hidden>✕</button></div>
+  <nav class="pill-nav" aria-label="Mobile menu">
+    <span class="nav-greeting"><span aria-hidden="true">☾</span> <span>Good evening</span></span>
+    <a class="nav-logo" href="index.html">SN<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
+  </nav>
+  <dialog class="menu-sheet" id="site-menu" aria-labelledby="menu-title">
+    <h2 id="menu-title" class="visually-hidden">Site menu</h2>
+    <div class="menu-toolbar">
+      <label class="menu-search"><span aria-hidden="true">⌕</span><input id="menu-search-input" type="search" placeholder="Search the site…" aria-label="Search pages, projects and skills"></label>
+      <button class="reach-out" type="button">Reach out</button>
+      <button class="theme-toggle-btn" type="button" aria-pressed="false">Light mode</button>
+      <button class="menu-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <p class="search-status" id="search-status" role="status"></p>
+    <div class="search-scopes" role="group" aria-label="Search in">
+      <button type="button" data-search-scope="All" aria-pressed="true">All</button>
+      <button type="button" data-search-scope="Projects" aria-pressed="false">Projects</button>
+      <button type="button" data-search-scope="Skills" aria-pressed="false">Skills</button>
+      <button type="button" data-search-scope="Experience" aria-pressed="false">Experience</button>
+    </div>
+    <div id="search-start">
+      <p class="command-label">Suggested</p>
+      <div class="search-suggestions">
+        <button type="button" data-search-query="offline">Offline</button>
+        <button type="button" data-search-query="Flutter">Flutter</button>
+        <button type="button" data-search-query="TREX">TREX</button>
       </div>
-      <div class="search-scopes" role="group" aria-label="Search in">
-        <button type="button" data-search-scope="All" aria-pressed="true">All</button>
-        <button type="button" data-search-scope="Projects" aria-pressed="false">Projects</button>
-        <button type="button" data-search-scope="Skills" aria-pressed="false">Skills</button>
-        <button type="button" data-search-scope="Experience" aria-pressed="false">Experience</button>
-      </div>
-      <p id="search-status" class="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div id="search-start">
-      <p class="command-label">SUGGESTED SEARCHES</p>
-      <div class="search-suggestions"><button type="button" data-search-query="offline">Offline access <span aria-hidden="true">↗</span></button><button type="button" data-search-query="Flutter">Flutter <span aria-hidden="true">↗</span></button><button type="button" data-search-query="notifications">Notifications <span aria-hidden="true">↗</span></button></div>
-      <p class="command-label">JUMP TO</p>
-      <div class="command-grid">
-        <a href="#home" data-quicklink="home introduction salman">⌂ <span>Home</span></a>
-        <a href="#about" data-quicklink="about profile ahmedabad background">◉ <span>About me</span></a>
-        <a href="#experience" data-quicklink="experience work impero employment">⌁ <span>Experience</span></a>
-        <a href="#work" data-quicklink="projects trex hajinaji crackit imin iviking apps">▦ <span>Projects</span></a>
-        <a href="#skills" data-quicklink="skills flutter dart firebase bloc objectbox tools">✦ <span>Skills</span></a>
-        <a href="#wall" data-quicklink="wall guestbook notes drawing export visitor">⚑ <span>The Wall</span></a>
-        <a href="#contact" data-quicklink="contact email message recruiter hire">✉ <span>Contact</span></a>
-      </div>
-      <p class="command-label">CONNECT</p>
-      <div class="command-socials">
+      <p class="menu-label">Pages</p>
+      <div class="menu-grid"><a href="index.html" aria-current="page">Home</a>
+<a href="projects.html">Projects</a>
+<a href="wall.html">The Wall</a>
+<a href="contact.html">Contact</a></div>
+      <p class="menu-label">Connect</p>
+      <div class="menu-grid menu-connect">
         <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="mailto:salmannaghori@gmail.com">Email ↗</a>
+        <a href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a>
       </div>
+      <p class="menu-label">Legal</p>
+      <div class="menu-legal">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
       </div>
-      <div id="search-results" aria-label="Search results" hidden></div>
-      <div class="search-empty" id="search-empty" hidden><span class="search-empty-icon" aria-hidden="true">⌕</span><h3>No matches yet</h3><p id="search-empty-message"></p><button type="button" id="search-reset">Reset search</button></div>
-      <p class="command-help" id="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> move <kbd>↵</kbd> open <kbd>Esc</kbd> close</span><span><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd></span></p>
+    </div>
+    <div id="search-results" hidden></div>
+    <div class="search-empty" id="search-empty" hidden>
+      <h3>No matches yet</h3>
+      <p>Try fewer words or search All.</p>
+      <button type="button" id="search-reset">Reset search</button>
     </div>
   </dialog>
-
+  <script type="application/json" id="search-index">[{"id": "home", "title": "Home", "category": "Pages", "href": "index.html", "body": "Salman Naghori Flutter Developer"}, {"id": "projects", "title": "Projects", "category": "Pages", "href": "projects.html", "body": "Store-live Flutter apps"}, {"id": "wall", "title": "The Wall", "category": "Pages", "href": "wall.html", "body": "Visitor notes and drawings"}, {"id": "contact", "title": "Contact", "category": "Pages", "href": "contact.html", "body": "Email LinkedIn GitHub"}, {"id": "about", "title": "About me", "category": "Pages", "href": "index.html#about", "body": "Ahmedabad Ganpat University"}, {"id": "experience", "title": "Experience", "category": "Experience", "href": "index.html#experience", "body": "Impero IT Services Flutter Developer 9+ production apps"}, {"id": "skills", "title": "My stack", "category": "Skills", "href": "index.html#skills", "body": "Flutter Dart BLoC Firebase ObjectBox REST Google Maps"}, {"id": "skill-data", "title": "Data & Device Features", "category": "Skills", "href": "index.html#skill-data", "body": "ObjectBox Hive Offline Caching Google Maps PDF"}, {"id": "project-trex", "title": "TREX", "category": "Projects", "href": "projects/trex.html", "metadata": "Flutter Cubit REST APIs FCM AWS S3", "body": "Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports. TREX is a travel app for recommendations from friends, trip planning, and shared itineraries. Social post imports from Instagram and TikTok run in a non-blocking flow so people can keep using the app while media is processed."}, {"id": "project-hajinaji", "title": "HajiNaji", "category": "Projects", "href": "projects/hajinaji.html", "metadata": "Flutter BLoC ObjectBox Firebase Auth PDF", "body": "Digital library with 350+ religious books, search, audio, PDF reading, and offline ObjectBox caching. HajiNaji is a digital reading platform with 350+ religious books, search, offline reading, audio features, and a PDF viewer. Previously fetched books are served from ObjectBox so repeat visits do not repeat the same API calls."}, {"id": "project-crackit", "title": "CrackIt", "category": "Projects", "href": "projects/crackit.html", "metadata": "Flutter BLoC Firebase Dio GetIt", "body": "Exam prep with practice tests, mock exams, learning paths, progress analytics, reminders, and subscriptions. CrackIt is an exam preparation app with practice tests, mock exams, learning paths, progress analytics, reminders, and premium content."}, {"id": "project-imin", "title": "imin", "category": "Projects", "href": "projects/imin.html", "metadata": "Flutter BLoC Socket.IO Google Maps Mixpanel", "body": "Activity discovery with events, real-time chat, maps, recommendations, and analytics. imin is a social activity platform to create and join events, with real-time chat, map search, location features, interest-based recommendations, and event analytics."}, {"id": "project-norsemap", "title": "NorseMap / iViking", "category": "Projects", "href": "projects/norsemap-iviking.html", "metadata": "Flutter Clean Architecture Firebase Dio Maps", "body": "Viking heritage mapping with geolocation, photo submissions, archive access, and offline request queuing. NorseMap / iViking is a Viking heritage mapping app for a European research initiative, with map navigation, geolocation, photo submissions, push notifications, public archive access, and offline request queuing."}, {"id": "project-hexia", "title": "Hexia", "category": "Projects", "href": "projects/hexia.html", "metadata": "Flutter BLoC PHP REST APIs Firebase Zego", "body": "Healthcare app for doctor booking, symptoms, reminders, video consultations, and nearby labs. Hexia is a healthcare app for doctor consultation booking, symptom-based suggestions, appointments, medication reminders, video consultations, and nearby labs."}]</script>
+  
   <main id="main">
-    <section class="hero cinematic-hero" id="home">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-line-art" aria-hidden="true"></div>
-      <div class="hero-particles" aria-hidden="true"></div>
-      <div class="container hero-center">
-        <p class="hero-greeting">HI, I'M</p>
+    <section class="hero" id="home">
+      <div>
+        <p class="hero-kicker">Hi, I’m</p>
         <h1 class="hero-name" aria-label="Salman Naghori"><span data-split-name>Salman</span> <span data-split-name>Naghori</span></h1>
-        <p class="hero-role">Flutter Developer <span aria-hidden="true">✳</span> Mobile App Engineer</p>
-        <p class="hero-proof">4 years <span aria-hidden="true">|</span> 9+ apps <span aria-hidden="true">|</span> 50+ API integrations</p>
-        <p class="hero-location">Ahmedabad · Open to remote and relocation</p>
-        <p class="hero-description">4 years building production-ready Android, iOS and Windows applications—from clean architecture and APIs to performance and app-store release.</p>
-        <div class="hero-actions">
-          <a class="button button-primary magnetic" href="#work">View projects <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline magnetic" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-socials" aria-label="Professional profiles">
-          <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
+        <p class="hero-role">Flutter Developer · Mobile App Engineer</p>
       </div>
-      <div class="hero-scroll-cue" aria-hidden="true"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
     </section>
     <div class="ribbon-cross" aria-hidden="true">
-      <div class="expertise-ribbon"><div>FLUTTER <span>◆</span> DART <span>◆</span> BLOC / CUBIT <span>◆</span> CLEAN ARCHITECTURE <span>◆</span> FIREBASE <span>◆</span> OBJECTBOX <span>◆</span> FLUTTER <span>◆</span> DART <span>◆</span> BLOC / CUBIT <span>◆</span> CLEAN ARCHITECTURE <span>◆</span> FIREBASE <span>◆</span> OBJECTBOX <span>◆</span></div></div>
-      <div class="expertise-ribbon ribbon-secondary"><div>REST APIS <span>◆</span> SOCKET.IO <span>◆</span> GOOGLE MAPS <span>◆</span> AWS S3 <span>◆</span> IN-APP PURCHASES <span>◆</span> APP STORE &amp; PLAY RELEASE <span>◆</span> REST APIS <span>◆</span> SOCKET.IO <span>◆</span> GOOGLE MAPS <span>◆</span> AWS S3 <span>◆</span> IN-APP PURCHASES <span>◆</span> APP STORE &amp; PLAY RELEASE <span>◆</span></div></div>
+      <div class="ribbon ribbon-a"><div>Flutter specialist <span>SN.</span> Mobile architecture <span>SN.</span> BLoC / Cubit <span>SN.</span> Clean Architecture <span>SN.</span> Firebase &amp; APIs <span>SN.</span> Offline caching <span>SN.</span> Flutter specialist <span>SN.</span> Mobile architecture <span>SN.</span> BLoC / Cubit <span>SN.</span> Clean Architecture <span>SN.</span> Firebase &amp; APIs <span>SN.</span> Offline caching <span>SN.</span></div></div>
+      <div class="ribbon ribbon-b"><div>Android &amp; iOS <span>SN.</span> Windows apps <span>SN.</span> Real-time Socket.IO <span>SN.</span> In-app purchases <span>SN.</span> Store releases <span>SN.</span> Product builder <span>SN.</span> Android &amp; iOS <span>SN.</span> Windows apps <span>SN.</span> Real-time Socket.IO <span>SN.</span> In-app purchases <span>SN.</span> Store releases <span>SN.</span> Product builder <span>SN.</span></div></div>
     </div>
 
-    <section class="section section-light" id="work">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="section-kicker">01 / Selected work</p><h2>Products shipped.<br><span>Engineering explained.</span></h2></div><p>Five highlights from 9+ shipped Flutter apps. Open any project for details.</p></div>
-        <div class="project-grid">
-          <article id="project-trex" data-search-item="Projects" class="project-card featured" data-tilt>
-            <div class="project-top"><span class="project-index">CASE STUDY / 01</span><span class="project-type">Travel &amp; content</span></div>
-            <div class="project-art art-trex"><span class="art-label">TREX</span><span class="art-orbit"></span><span class="art-caption">Asynchronous imports · Push notifications</span><div class="phone-mockup trex-ui" aria-hidden="true"><div class="mock-top"><span>9:41</span><span>●●●</span></div><div class="mock-title">Discover</div><div class="mock-hero-photo"><span>Explore more ✦</span></div><div class="mock-row"><i></i><span>Travel inspiration<br><small>Media import complete ✓</small></span></div><div class="mock-bottom">⌂ &nbsp; ♡ &nbsp; ⊕ &nbsp; ◉</div></div><span class="concept-label">Illustrative UI</span></div>
-            <div class="project-body">
-              <h3>TREX <span class="role-chip">Flutter development</span></h3>
-              <p class="project-summary">Travel-content platform supporting imports from Instagram and TikTok.</p>
-              <div class="case-detail"><span>THE CHALLENGE</span><p>Social imports previously blocked the screen while backend processing ran.</p></div>
-              <div class="case-detail"><span>MY SOLUTION</span><p>Moved import handling to a non-blocking flow, allowing navigation while the backend processes media. Added start, success and failure notifications, Cubit-managed media selection and S3 uploads.</p></div>
-              <div class="tags"><span>Flutter</span><span>Cubit</span><span>REST APIs</span><span>FCM</span><span>AWS S3</span></div>
-              <div class="project-links"><a class="project-detail-link" href="projects/trex.html" aria-label="View TREX details">View details →</a><a href="https://play.google.com/store/apps/details?id=com.trexapp&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="TREX on Google Play">Google Play ↗</a><a href="https://apps.apple.com/dz/app/trex-trusted-recommendations/id6756966689" target="_blank" rel="noopener noreferrer" aria-label="TREX on the App Store">App Store ↗</a></div>
-            </div>
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2 class="reveal">About <em>me.</em></h2>
+        <div class="about-bento about-bento-3">
+          <article class="bento reveal">
+            <div class="case-title-row"><div class="app-icon" style="display:grid;place-items:center;background:#164e63">SN</div><div><h3>Salman Naghori</h3><p class="muted">Flutter Developer · 4 years</p></div></div>
+            <p class="muted">I build reliable Flutter products from responsive UI and state management to backend integrations, testing, and release. I care about useful experiences, performance, and code that teams can maintain.</p>
+            <div class="chips"><span>Production apps</span><span>Mobile-first</span><span>Clean code</span></div>
           </article>
-          <article id="project-hajinaji" data-search-item="Projects" class="project-card featured" data-tilt>
-            <div class="project-top"><span class="project-index">CASE STUDY / 02</span><span class="project-type">Digital library</span></div>
-            <div class="project-art art-haji"><span class="art-label">HajiNaji</span><span class="art-book art-book-one"></span><span class="art-book art-book-two"></span><span class="art-caption">350+ books · ObjectBox caching</span><div class="phone-mockup reader-ui" aria-hidden="true"><div class="mock-top"><span>9:41</span><span>●●●</span></div><div class="mock-title">My Library</div><div class="mock-book-cover">READ<br><em>with ease</em></div><div class="mock-row"><i></i><span>Continue reading<br><small>Available offline ✓</small></span></div><div class="mock-bottom">⌂ &nbsp; ▤ &nbsp; ♡ &nbsp; ◉</div></div><span class="concept-label">Illustrative UI</span></div>
-            <div class="project-body">
-              <h3>HajiNaji <span class="role-chip">Performance optimization</span></h3>
-              <p class="project-summary">Digital reading platform with book search, audio features and a PDF reader.</p>
-              <div class="case-detail"><span>THE CHALLENGE</span><p>Repeated API calls created unnecessary network traffic when users returned to previously fetched books.</p></div>
-              <div class="case-detail"><span>MY SOLUTION</span><p>Implemented an API-to-ObjectBox caching flow: fetch uncached book data, store it locally and serve existing records from local storage for subsequent access across a 350+ book library.</p></div>
-              <div class="tags"><span>Flutter</span><span>ObjectBox</span><span>REST APIs</span><span>Firebase Auth</span><span>PDF</span></div>
-              <div class="project-links"><a class="project-detail-link" href="projects/hajinaji.html" aria-label="View HajiNaji details">View details →</a><a href="https://play.google.com/store/apps/details?id=com.hajinajiapp&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="HajiNaji on Google Play">Google Play ↗</a><a href="https://apps.apple.com/in/app/hajinaji-library/id876842889" target="_blank" rel="noopener noreferrer" aria-label="HajiNaji on the App Store">App Store ↗</a></div>
-            </div>
+          <article class="bento bento-globe-card reveal">
+            <p class="kicker">Flexible with time zones</p>
+            <h3>Based in Ahmedabad, <em>available globally.</em></h3>
+            <canvas class="globe-canvas" id="globe-canvas" width="380" height="380" aria-label="Interactive dotted 3D globe pinned to Ahmedabad, India"></canvas>
           </article>
-          <article id="project-crackit" data-search-item="Projects" class="project-card" data-tilt>
-            <div class="project-top"><span class="project-index">PROJECT / 03</span><span class="project-type">Exam preparation</span></div>
-            <div class="project-body"><div class="project-glyph">◎</div><h3>CrackIt</h3><p>Built learning and assessment features including practice tests, user progress tracking, subscription access and engagement notifications.</p><div class="tags"><span>Flutter</span><span>BLoC</span><span>Firebase</span><span>In-app purchases</span></div>
-              <div class="project-links"><a class="project-detail-link" href="projects/crackit.html" aria-label="View CrackIt details">View details →</a><a href="https://play.google.com/store/apps/details?id=com.crackit.app&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="CrackIt on Google Play">Google Play ↗</a><a href="https://apps.apple.com/ph/app/crackit-app/id6752026594" target="_blank" rel="noopener noreferrer" aria-label="CrackIt on the App Store">App Store ↗</a></div>
-            </div>
-          </article>
-          <article id="project-imin" data-search-item="Projects" class="project-card" data-tilt>
-            <div class="project-top"><span class="project-index">PROJECT / 04</span><span class="project-type">Real-time social</span></div>
-            <div class="project-body"><div class="project-glyph">✳</div><h3>imin — Activity Discovery</h3><p>Delivered discovery, real-time chat, map search, interest-based recommendations and event analytics for a social activity platform.</p><div class="tags"><span>Flutter</span><span>Socket.IO</span><span>Google Maps</span><span>Mixpanel</span></div>
-              <div class="project-links"><a class="project-detail-link" href="projects/imin.html" aria-label="View imin details">View details →</a><a href="https://play.google.com/store/apps/details?id=com.iminapp&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" aria-label="imin on Google Play">Google Play ↗</a><a href="https://apps.apple.com/it/app/imin-irl-activities-friends/id6738836349?l=en-GB" target="_blank" rel="noopener noreferrer" aria-label="imin on the App Store">App Store ↗</a></div>
-            </div>
-          </article>
-          <article id="project-educational-ereader" data-search-item="Projects" class="project-card project-card-wide" data-tilt>
-            <div class="project-top"><span class="project-index">PROJECT / 05</span><span class="project-type">Digital learning</span></div>
-            <div class="project-body"><div class="project-glyph">▣</div><h3>Educational eReader</h3><p>Built cross-platform reading features covering offline book downloads, PDF rendering, rich-text editing, text-to-speech and crash monitoring.</p><div class="tags"><span>Flutter</span><span>BLoC</span><span>Hive</span><span>Dio</span><span>PDF</span></div><div class="project-private">Client application · Cross-platform delivery</div><div class="project-links"><a class="project-detail-link" href="projects/educational-ereader.html" aria-label="View Educational eReader details">View details →</a></div>
+          <article class="bento bento-edu-card reveal">
+            <p class="kicker">Education</p>
+            <h3>Ganpat University</h3>
+            <p class="muted">Bachelor of Computer Engineering · CGPA 8.00 / 10.0</p>
+            <div class="edu-line-wrap">
+              <div class="edu-line"><span>2020</span><i></i><span>2023</span></div>
+              <span class="edu-done">Graduated</span>
             </div>
           </article>
         </div>
-        <p class="project-footnote">Project work reflects my contributions within development teams. Store availability may vary by region.</p>
-        <a class="work-all-link" href="projects.html">View all 9 projects <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="section section-light" id="about">
-      <div class="container">
-        <div class="editorial-heading reveal"><p class="section-kicker">02 / About</p><h2>More than <em>just code.</em></h2><span class="heading-stroke"></span></div>
-        <div class="about-bento">
-          <article class="bento-card bento-profile reveal" data-tilt>
-            <div class="profile-top"><span class="profile-avatar">SN</span><div><h3>Salman Naghori</h3><p>Flutter Developer · 4 years</p></div></div>
-            <p>I build reliable Flutter products from responsive UI and state management to backend integrations, testing, and release. I care about useful experiences, performance, and code that teams can maintain.</p>
-            <div class="profile-chips"><span>Production apps</span><span>Mobile-first</span><span>Clean code</span></div>
-          </article>
-          <article class="bento-card bento-location reveal" data-tilt>
-            <span class="mini-label">LOCATION</span>
-            <h3>Ahmedabad <em>&amp; beyond.</em></h3>
-            <div class="location-orbit" aria-hidden="true"><span>◎</span><i></i><i></i></div>
-            <p>Open to Ahmedabad, remote roles and relocation.</p>
-          </article>
-          <article class="bento-card bento-resume reveal" data-tilt>
-            <span class="mini-label">RESUME</span>
-            <h3>Experience &amp;<br>details in one PDF.</h3>
-            <p>4 years of Flutter development, 9+ production apps, BLoC/Cubit, Clean Architecture, and store releases.</p>
-            <a class="button button-outline" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="bento-card bento-education reveal" data-tilt>
-            <span class="mini-label">EDUCATION</span>
-            <h3>Bachelor of Computer Engineering</h3>
-            <p class="edu-meta">Ganpat University, Mehsana</p>
-            <div>
-              <div class="edu-timeline"><span>2020</span><i></i><span>2023</span><span class="edu-dot" aria-hidden="true"></span></div>
-              <span class="edu-cgpa">CGPA: 8.00 / 10.0</span>
+        <div class="avail-span reveal">
+          <div class="avail-span-left">
+            <p class="kicker avail-status"><i class="avail-dot" aria-hidden="true"></i> Available for work</p>
+            <h3>Have a vision?<br>Let’s build it <em>together.</em></h3>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-light-pill" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+              <a class="btn" href="contact.html">Get in touch →</a>
             </div>
-          </article>
-          <article class="bento-card bento-clock reveal" data-tilt>
-            <span class="mini-label">LOCAL TIME · IST</span>
-            <div class="ist-clock-face" aria-hidden="true">
+          </div>
+          <div class="avail-span-clock">
+            <div class="clock-face clock-watch-pro" id="ist-watch" role="img" aria-label="Live analog clock in Ahmedabad IST">
+              <span class="watch-bezel-ring"></span>
+              <span class="watch-minute-track"></span>
+              <span class="watch-batons">
+                <i class="baton-double" style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i>
+                <i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
+                <i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+              </span>
+              <span class="watch-moon" aria-hidden="true">
+                <small>MOON</small>
+                <i class="moon-disc"></i>
+              </span>
+              <span class="watch-date" aria-hidden="true">
+                <small id="ist-day">THU</small>
+                <strong id="ist-date">31</strong>
+              </span>
+              <span class="watch-brand">AHMEDABAD<br><em>IST · UTC+5:30</em></span>
               <span class="hand hand-hour" id="ist-hour"></span>
               <span class="hand hand-min" id="ist-min"></span>
               <span class="hand hand-sec" id="ist-sec"></span>
               <span class="clock-pin"></span>
             </div>
-            <div class="ist-digital" id="ist-digital">--:--</div>
-            <span class="ist-sub">Ahmedabad · UTC+5:30</span>
-          </article>
-          <article class="bento-card bento-languages reveal" data-tilt>
-            <span class="mini-label">LANGUAGES</span>
-            <h3>Where I communicate comfortably.</h3>
-            <div class="lang-chips"><span>English</span><span>Gujarati</span><span>Hindi</span></div>
-          </article>
-          <article class="bento-card bento-availability reveal" data-tilt>
-            <span class="mini-label"><i class="availability-dot"></i> AVAILABILITY</span>
-            <h3>Open to Flutter <em>opportunities.</em></h3>
-            <a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="bento-card bento-philosophy reveal" data-tilt>
-            <span class="mini-label">MY WORKFLOW</span>
-            <p>“Thoughtful interfaces. Strong foundations. Real-world delivery.”</p>
-            <small>BLoC / Cubit · APIs &amp; offline data · Testing &amp; stores</small>
-          </article>
+            <span class="visually-hidden" id="ist-digital">--:--</span>
+          </div>
+          <div class="avail-span-right">
+            <p class="serif italic quote-lg">“Thoughtful interfaces. Strong foundations. Real-world delivery.”</p>
+            <p class="muted quote-by">— Salman Naghori</p>
+            <div class="chips"><span>English</span><span>Gujarati</span><span>Hindi</span></div>
+          </div>
+        </div>
+        <div class="stats" id="numbers">
+          <div class="reveal"><strong data-count="4">4</strong><span>Years of experience</span></div>
+          <div class="reveal"><strong data-count="6">6</strong><span>Public store apps</span></div>
+          <div class="reveal"><strong data-count="20" data-suffix="+">20+</strong><span>Feature modules delivered</span></div>
+          <div class="reveal"><strong data-count="50" data-suffix="+">50+</strong><span>API integrations</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section numbers-section" id="numbers">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="section-kicker">03 / In numbers</p><h2>Track record<br><span>in production.</span></h2></div><p>Real metrics across shipped Android, iOS and Windows apps.</p></div>
-        <div class="proof-grid bento-stats" aria-label="In numbers">
-          <div class="reveal"><strong data-count="4" data-decimals="0" data-suffix="">4</strong><span>Years of experience</span></div>
-          <div class="reveal"><strong data-count="9">9<span class="stat-plus">+</span></strong><span>Production applications</span></div>
-          <div class="reveal"><strong data-count="20">20<span class="stat-plus">+</span></strong><span>Feature modules delivered</span></div>
-          <div class="reveal"><strong data-count="50">50<span class="stat-plus">+</span></strong><span>API integrations</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="experience">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="section-kicker">04 / Experience</p><h2>Experience timeline</h2></div><p>Building production software, end to end.</p></div>
-        <article class="experience-card">
-          <div class="experience-meta"><span class="pill">Jan 2023 – Present</span><span>Ahmedabad, India</span></div>
-          <div class="experience-body"><h3>Flutter Developer</h3><p class="company">Impero IT Services Pvt. Ltd.</p>
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2 class="reveal">Experience <em>so far.</em></h2>
+        <p class="lead">Building production software, end to end.</p>
+        <div class="timeline">
+          <article class="role-card reveal">
+            <span class="pill">Jan 2023 – Present</span>
+            <h3>Flutter Developer</h3>
+            <p class="muted">Impero IT Services Pvt. Ltd. · Ahmedabad, India</p>
             <ul>
-              <li>Developed and maintained <strong>9+ production Flutter applications</strong> across mobile and Windows platforms, using BLoC/Cubit, Clean Architecture and dependency injection.</li>
-              <li>Delivered <strong>20+ major feature modules</strong> covering authentication, real-time communication, payments, push notifications, maps, media, PDF handling and offline access.</li>
-              <li>Integrated <strong>50+ APIs and external services</strong> with Dio, REST, JSON and Socket.IO, including data synchronization and error handling.</li>
-              <li>Improved digital-library repeat access using ObjectBox caching and redesigned social imports as non-blocking workflows with notifications.</li>
-              <li>Built payment and subscription flows with Stripe and in-app purchases; used Firebase Authentication, FCM, Analytics and Crashlytics for production features and monitoring.</li>
+              <li>Developed and maintained 9+ production Flutter applications across mobile and Windows platforms, using BLoC/Cubit, Clean Architecture and dependency injection.</li>
+              <li>Delivered 20+ major feature modules covering authentication, real-time communication, payments, push notifications, maps, media, PDF handling and offline access.</li>
+              <li>Integrated 50+ APIs and external services with Dio, REST, JSON and Socket.IO.</li>
               <li>Supported testing, debugging, code reviews and Android/iOS releases through Google Play and App Store workflows.</li>
             </ul>
-          </div>
-        </article>
+            <div class="chips"><span>Flutter</span><span>BLoC / Cubit</span><span>Clean Architecture</span><span>Firebase</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section section-light skills-section" id="skills">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="section-kicker">05 / My stack</p><h2>The engineering<br><span>toolkit.</span></h2></div><p>Hands-on experience from architecture and integration through testing and production release.</p></div>
-        <div class="skill-icon-wall" aria-label="Core technologies">
-          <div class="tool-tile" style="--brand:#54C5F8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.3 2 4.5 11.8l3 3L20.3 2h-6zm0 9.1L9.1 16.3l3 3L20.3 11.1h-6zm-2.2 8.2L14.3 22h6l-5.2-5.2-3 2.5z"/></svg><strong>Flutter</strong></div>
-          <div class="tool-tile" style="--brand:#00D2B8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 5.5 12 2l6.5 3.5v9L12 22l-6.5-3.5V5.5zm2.2 1.8v9.4L12 19.2l4.3-2.5V7.3L12 4.8 7.7 7.3z"/></svg><strong>Dart</strong></div>
-          <div class="tool-tile" style="--brand:#8E6FDB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12h7M12 8.5v7"/></svg><strong>BLoC / Cubit</strong></div>
-          <div class="tool-tile" style="--brand:#FFA000"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 17.5 8 3.5l4 7.5 2-4 4.5 10.5L12 21.5l-6.5-4z"/></svg><strong>Firebase</strong></div>
-          <div class="tool-tile" style="--brand:#F08FB9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><strong>ObjectBox</strong></div>
-          <div class="tool-tile" style="--brand:#60A5FA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 8h10M14 5l3 3-3 3M17 16H7M10 13l-3 3 3 3"/></svg><strong>REST APIs</strong></div>
-          <div class="tool-tile" style="--brand:#34D399"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg><strong>Google Maps</strong></div>
-          <div class="tool-tile" style="--brand:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a4 4 0 0 0 4 4h2m6-6v2a4 4 0 0 1-4 4h-2v2"/></svg><strong>Git</strong></div>
-          <div class="tool-tile" style="--brand:#FBBF24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 3.5 3.5 0 0 0 7 18z"/></svg><strong>AWS S3</strong></div>
-          <div class="tool-tile" style="--brand:#E5E7EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><strong>iOS</strong></div>
-          <div class="tool-tile" style="--brand:#4ADE80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 11a5 5 0 0 1 10 0v6a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6z"/><path d="M9 6.5 7.5 4M15 6.5 16.5 4M9.5 11.5h.01M14.5 11.5h.01"/></svg><strong>Android</strong></div>
-          <div class="tool-tile" style="--brand:#A78BFA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5 11 14.5 15.5 9.5"/><circle cx="12" cy="12" r="8.5"/></svg><strong>Testing</strong></div>
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="reveal">My <em>stack.</em></h2>
+        <div class="stack-grid">
+          <div class="stack-tile" style="--brand:#54C5F8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.3 2 4.5 11.8l3 3L20.3 2h-6zm0 9.1L9.1 16.3l3 3L20.3 11.1h-6zm-2.2 8.2L14.3 22h6l-5.2-5.2-3 2.5z"/></svg><strong>Flutter</strong></div>
+          <div class="stack-tile" style="--brand:#00D2B8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 5.5 12 2l6.5 3.5v9L12 22l-6.5-3.5V5.5zm2.2 1.8v9.4L12 19.2l4.3-2.5V7.3L12 4.8 7.7 7.3z"/></svg><strong>Dart</strong></div>
+          <div class="stack-tile" style="--brand:#A78BFA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12h7M12 8.5v7"/></svg><strong>BLoC / Cubit</strong></div>
+          <div class="stack-tile" style="--brand:#FFA000"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 17.5 8 3.5l4 7.5 2-4 4.5 10.5L12 21.5l-6.5-4z"/></svg><strong>Firebase</strong></div>
+          <div class="stack-tile" style="--brand:#38BDF8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><strong>ObjectBox</strong></div>
+          <div class="stack-tile" style="--brand:#60A5FA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 8h10M14 5l3 3-3 3M17 16H7M10 13l-3 3 3 3"/></svg><strong>REST APIs</strong></div>
+          <div class="stack-tile" style="--brand:#34D399"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg><strong>Google Maps</strong></div>
+          <div class="stack-tile" style="--brand:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a4 4 0 0 0 4 4h2m6-6v2a4 4 0 0 1-4 4h-2v2"/></svg><strong>Git</strong></div>
+          <div class="stack-tile" style="--brand:#FBBF24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 3.5 3.5 0 0 0 7 18z"/></svg><strong>AWS S3</strong></div>
+          <div class="stack-tile" style="--brand:#E5E7EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><strong>iOS</strong></div>
+          <div class="stack-tile" style="--brand:#4ADE80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 11a5 5 0 0 1 10 0v6a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6z"/><path d="M9 6.5 7.5 4M15 6.5 16.5 4M9.5 11.5h.01M14.5 11.5h.01"/></svg><strong>Android</strong></div>
+          <div class="stack-tile" style="--brand:#C084FC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5 11 14.5 15.5 9.5"/><circle cx="12" cy="12" r="8.5"/></svg><strong>Testing</strong></div>
         </div>
-        <p class="skills-detail-kicker">HOW I APPLY THEM IN PRODUCTION</p>
-        <div class="skills-grid">
-          <div class="skill-group" id="skill-platforms" data-search-item="Skills"><div class="skill-head"><span class="skill-icon">01</span><span class="skill-category">APP DEVELOPMENT</span></div><h3>Flutter &amp; Platforms</h3><div class="skill-chip-list"><span>Flutter</span><span>Dart</span><span>Material 3</span><span>Responsive UI</span><span>Android</span><span>iOS</span><span>Windows</span></div></div>
-          <div class="skill-group" id="skill-architecture" data-search-item="Skills"><div class="skill-head"><span class="skill-icon">02</span><span class="skill-category">MAINTAINABILITY</span></div><h3>Architecture &amp; State</h3><div class="skill-chip-list"><span>BLoC</span><span>Cubit</span><span>Provider</span><span>Clean Architecture</span><span>GetIt</span><span>Dependency Injection</span></div></div>
-          <div class="skill-group" id="skill-apis" data-search-item="Skills"><div class="skill-head"><span class="skill-icon">03</span><span class="skill-category">CONNECTIVITY</span></div><h3>APIs &amp; Real-time</h3><div class="skill-chip-list"><span>REST APIs</span><span>Dio</span><span>JSON</span><span>Socket.IO</span><span>Node.js / PHP APIs</span><span>Error Handling</span></div></div>
-          <div class="skill-group" id="skill-firebase" data-search-item="Skills"><div class="skill-head"><span class="skill-icon">04</span><span class="skill-category">BACKEND SERVICES</span></div><h3>Firebase &amp; Integrations</h3><div class="skill-chip-list"><span>Firebase Auth</span><span>FCM</span><span>Crashlytics</span><span>Analytics</span><span>Google / Apple Sign-In</span><span>Twilio</span><span>AWS S3</span></div></div>
-          <div class="skill-group" id="skill-data" data-search-item="Skills"><div class="skill-head"><span class="skill-icon">05</span><span class="skill-category">PRODUCT FEATURES</span></div><h3>Data &amp; Device Features</h3><div class="skill-chip-list"><span>ObjectBox</span><span>Hive</span><span>SharedPreferences</span><span>Offline Caching</span><span>Google Maps</span><span>Geolocation</span><span>Stripe</span><span>In-App Purchases</span><span>PDF</span></div></div>
-          <div class="skill-group" id="skill-delivery" data-search-item="Skills"><div class="skill-head"><span class="skill-icon">06</span><span class="skill-category">PRODUCTION READINESS</span></div><h3>Testing &amp; Delivery</h3><div class="skill-chip-list"><span>Flutter Testing</span><span>Debugging</span><span>Git / GitHub</span><span>Android Studio</span><span>Google Play Console</span><span>App Store Deployment</span></div></div>
+        <div class="chips" id="skill-data" data-search-item="Skills"><span>ObjectBox</span><span>Hive</span><span>Offline Caching</span><span>Google Maps</span><span>PDF</span></div>
+      </div>
+    </section>
+
+    <section class="section work-pin-section" id="work">
+      <div class="work-pin-sticky">
+        <div class="wrap"><h2 class="reveal">Selected <em>work.</em></h2><p class="lead">Store-live Flutter apps with case studies and listing art.</p></div>
+        <div class="work-strip-viewport">
+          <div class="work-strip" id="work-strip"><article class="work-card" id="project-trex" data-search-item="Projects">
+          <div class="card-top"><span>01</span><span>MULTIPLATFORM APP</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/trex/icon.jpg" alt=""><h3>TREX</h3></div>
+          <p class="muted">Travel app for recommendations from friends, trip planning, shared itineraries, and non-blocking social post imports.</p>
+          <div class="chips"><span>Flutter</span><span>Cubit</span><span>REST APIs</span></div>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/trex/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/trex/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/trex/shot-3.jpg" alt="">
+      <a class="mock-open-pill" href="projects/trex.html">Open ↗</a>
+    </div>
+          <p><a href="projects/trex.html">Open case study ↗</a></p>
+        </article><article class="work-card" id="project-hajinaji" data-search-item="Projects">
+          <div class="card-top"><span>02</span><span>MULTIPLATFORM APP</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/hajinaji/icon.jpg" alt=""><h3>HajiNaji</h3></div>
+          <p class="muted">Digital library with 350+ religious books, search, audio, PDF reading, and offline ObjectBox caching.</p>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>ObjectBox</span></div>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/hajinaji/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/hajinaji/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/hajinaji/shot-3.jpg" alt="">
+      <a class="mock-open-pill" href="projects/hajinaji.html">Open ↗</a>
+    </div>
+          <p><a href="projects/hajinaji.html">Open case study ↗</a></p>
+        </article><article class="work-card" id="project-crackit" data-search-item="Projects">
+          <div class="card-top"><span>03</span><span>MULTIPLATFORM APP</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/crackit/icon.jpg" alt=""><h3>CrackIt</h3></div>
+          <p class="muted">Exam prep with practice tests, mock exams, learning paths, progress analytics, reminders, and subscriptions.</p>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>Firebase</span></div>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/crackit/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/crackit/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/crackit/shot-3.jpg" alt="">
+      <a class="mock-open-pill" href="projects/crackit.html">Open ↗</a>
+    </div>
+          <p><a href="projects/crackit.html">Open case study ↗</a></p>
+        </article><article class="work-card" id="project-imin" data-search-item="Projects">
+          <div class="card-top"><span>04</span><span>MULTIPLATFORM APP</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/imin/icon.jpg" alt=""><h3>imin</h3></div>
+          <p class="muted">Activity discovery with events, real-time chat, maps, recommendations, and analytics.</p>
+          <div class="chips"><span>Flutter</span><span>BLoC</span><span>Socket.IO</span></div>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/imin/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/imin/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/imin/shot-3.jpg" alt="">
+      <a class="mock-open-pill" href="projects/imin.html">Open ↗</a>
+    </div>
+          <p><a href="projects/imin.html">Open case study ↗</a></p>
+        </article><article class="work-card" id="project-norsemap" data-search-item="Projects">
+          <div class="card-top"><span>05</span><span>MULTIPLATFORM APP</span></div>
+          <div class="case-title-row"><img class="app-icon" src="assets/projects/norsemap/icon.jpg" alt=""><h3>NorseMap / iViking</h3></div>
+          <p class="muted">Viking heritage mapping with geolocation, photo submissions, archive access, and offline request queuing.</p>
+          <div class="chips"><span>Flutter</span><span>Clean Architecture</span><span>Firebase</span></div>
+          <div class="mock-well">
+      <img class="shot side left" src="assets/projects/norsemap/shot-2.jpg" alt="">
+      <img class="shot" src="assets/projects/norsemap/shot-1.jpg" alt="">
+      <img class="shot side right" src="assets/projects/norsemap/shot-3.jpg" alt="">
+      <a class="mock-open-pill" href="projects/norsemap-iviking.html">Open ↗</a>
+    </div>
+          <p><a href="projects/norsemap-iviking.html">Open case study ↗</a></p>
+        </article>
+        <a class="end-card" href="projects.html"><h3>See every <em>project.</em></h3><p class="muted">6 public store apps · Case studies</p><span class="btn">View all projects ↗</span></a>
+          </div>
         </div>
-        <div class="delivery-strip"><div><span class="delivery-number">01</span><strong>Plan &amp; architect</strong><small>Structure features for maintainability</small></div><div><span class="delivery-number">02</span><strong>Build &amp; integrate</strong><small>UI, state, APIs and local data</small></div><div><span class="delivery-number">03</span><strong>Test &amp; improve</strong><small>Debug, monitor and optimize</small></div><div><span class="delivery-number">04</span><strong>Release &amp; support</strong><small>Android and iOS store workflows</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="achievements">
+      <div class="wrap">
+        <h2 class="reveal">Delivery <em>to date.</em></h2>
+        <p class="lead">Real production facts from shipped work, shown as a motion timeline.</p>
+        <div class="achieve">
+          <div class="timeline">
+            <article class="role-card reveal"><span class="pill">2023 – Present</span><h3>9+ production Flutter apps</h3><p class="muted">Mobile and Windows delivery at Impero IT Services.</p></article>
+            <article class="role-card reveal"><span class="pill">Libraries</span><h3>350+ book cache flow</h3><p class="muted">HajiNaji ObjectBox caching for repeat reading.</p></article>
+            <article class="role-card reveal"><span class="pill">Imports</span><h3>Non-blocking TREX imports</h3><p class="muted">Background media processing with status notifications.</p></article>
+          </div>
+          <div class="bento badge-orbit reveal" aria-hidden="true">
+            <span style="left:12%;top:18%">9+ apps</span>
+            <span style="right:10%;top:28%;animation-delay:-1s">50+ APIs</span>
+            <span style="left:28%;bottom:18%;animation-delay:-2s">20+ modules</span>
+            <span style="right:22%;bottom:22%;animation-delay:-.5s">Stores</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="github">
-      <div class="container">
-        <div class="section-heading reveal"><div><p class="section-kicker">06 / Code &amp; activity</p><h2>GitHub <span>contributions.</span></h2></div><p>Live public profile activity from GitHub.</p></div>
-        <div class="github-grid">
-          <article class="github-card reveal">
-            <div class="github-head">
-              <div>
-                <a class="github-handle" href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">@SalmanNaghori ↗</a>
-                <p class="github-total" id="github-total">Contribution activity</p>
-              </div>
-              <p class="github-note" id="github-status">Loading from GitHub…</p>
-            </div>
-            <div class="github-heatmap-wrap">
-              <div class="github-heatmap" id="github-heatmap" aria-label="GitHub contribution heatmap"></div>
-            </div>
-            <div class="github-legend" aria-hidden="true"><span>Less</span><span class="github-cell" data-level="0"></span><span class="github-cell" data-level="1"></span><span class="github-cell" data-level="2"></span><span class="github-cell" data-level="3"></span><span class="github-cell" data-level="4"></span><span>More</span></div>
-          </article>
-          <div class="github-stats-stack">
-            <div class="github-stat reveal"><small>Followers</small><strong id="gh-followers">—</strong></div>
-            <div class="github-stat reveal"><small>Public repos</small><strong id="gh-repos">—</strong></div>
-            <div class="github-stat reveal"><small>Following</small><strong id="gh-following">—</strong></div>
-          </div>
+      <div class="wrap">
+        <h2 class="reveal">Code &amp; <em>contributions.</em></h2>
+        <article class="github-card reveal">
+          <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">@SalmanNaghori ↗</a>
+          <p id="github-total" class="muted">Contribution activity on GitHub</p>
+          <div class="github-heatmap" id="github-heatmap" aria-label="GitHub contribution heatmap"></div>
+          <div class="github-stats"><span>Followers <strong id="gh-followers">—</strong></span><span>Repos <strong id="gh-repos">—</strong></span><span>Following <strong id="gh-following">—</strong></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="quote">
+      <div class="wrap">
+        <h2 class="reveal">Stuck on <em>these.</em></h2>
+        <div class="sticker-board reveal">
+          <div class="sticker-item" style="--rot:-7deg"><img src="assets/stickers/pirate-hat.png" alt="Straw hat pirate adventure sticker" loading="lazy"></div>
+          <div class="sticker-item" style="--rot:5deg"><img src="assets/stickers/blue-bird.png" alt="Sky-blue origami bird mascot sticker" loading="lazy"></div>
+          <div class="sticker-note">“Build clean.<br>Ship real.<br>Stay curious.”</div>
+          <div class="sticker-item" style="--rot:-4deg"><img src="assets/stickers/dev-cat.png" alt="Cozy developer cat with laptop sticker" loading="lazy"></div>
+          <a class="sticker-wall-cta" href="wall.html">Leave a mark on the wall →</a>
         </div>
       </div>
     </section>
 
-    <section class="section wall-section" id="wall">
-      <div class="container">
-        <div class="editorial-heading reveal">
-          <p class="section-kicker">07 / The Wall</p>
-          <h2>Words Left <em>on the Wall.</em></h2>
-          <span class="heading-stroke"></span>
-        </div>
-        <div class="wall-header-wrap">
-          <p class="hero-description" style="margin: 0; max-width: 680px;">A digital guestbook for visitors, collaborators, and developers to pin notes and drawings. Leave your mark or export the wall to CSV.</p>
-          <div class="wall-header-controls">
-            <div class="wall-actions">
-              <button class="button button-primary" type="button" id="wall-drop-btn">Drop a note ✎</button>
-              <button class="button button-outline" type="button" id="wall-export-btn">Export notes (CSV) ↓</button>
-            </div>
-            <div class="wall-count-badge" id="wall-count-badge">
-              <span class="status-dot"></span><span>Loading notes…</span>
-            </div>
-          </div>
-        </div>
-        <div class="wall-grid" id="wall-grid">
-          <!-- Dynamically populated wall notes -->
-        </div>
-      </div>
+    <section class="cta-band wrap">
+      <h2>Let’s build something <em>together.</em></h2>
+      <p class="lead">Open to Flutter roles, collaborations, and conversations.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="contact.html">Get in touch →</a></div>
     </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="container contact-container">
-        <div class="contact-heading">
-          <p class="section-kicker">08 / Contact</p>
-          <h2>Let's build something <em>together.</em></h2>
-          <p>OPEN TO FLUTTER ROLES, COLLABORATIONS &amp; GREAT CONVERSATIONS</p>
-          <div class="social-bubbles" aria-label="Contact and social profiles">
-            <a href="mailto:salmannaghori@gmail.com" aria-label="Email Salman" title="Email">@</a>
-            <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer" aria-label="Salman on LinkedIn" title="LinkedIn">in</a>
-            <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer" aria-label="Salman on GitHub" title="GitHub">gh</a>
-          </div>
-          <div class="contact-methods" role="tablist" aria-label="Contact method">
-            <button type="button" class="method-active" id="message-tab" role="tab" aria-selected="true" aria-controls="message-panel">✉ Send a message</button>
-            <button type="button" id="direct-tab" role="tab" aria-selected="false" aria-controls="direct-panel">↗ Connect directly</button>
-          </div>
-        </div>
-        <div class="contact-panel" id="message-panel" role="tabpanel" aria-labelledby="message-tab">
-        <form class="contact-form" id="contact-form" action="mailto:salmannaghori@gmail.com" method="post" enctype="text/plain">
-          <div class="form-row">
-            <label class="form-field" for="sender-name"><span>NAME</span><input id="sender-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required></label>
-            <label class="form-field" for="sender-email"><span>EMAIL</span><input id="sender-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150" required></label>
-          </div>
-          <fieldset class="topic-field">
-            <legend>WHAT'S THIS ABOUT?</legend>
-            <div class="topic-options">
-              <label><input type="radio" name="topic" value="Flutter Developer opportunity" checked><span>Flutter role</span></label>
-              <label><input type="radio" name="topic" value="Remote opportunity"><span>Remote opportunity</span></label>
-              <label><input type="radio" name="topic" value="Project collaboration"><span>Collaboration</span></label>
-              <label><input type="radio" name="topic" value="Just saying hello"><span>Just saying hi</span></label>
-            </div>
-          </fieldset>
-          <label class="form-field message-field" for="sender-message"><span>MESSAGE</span><textarea id="sender-message" name="message" rows="5" maxlength="3000" placeholder="Tell me about the role, project, or idea..." required></textarea></label>
-          <p class="form-notice">This prepares a message in your email app. Nothing is submitted or stored by this website.</p>
-          <button class="contact-submit" type="submit">Prepare email message <span aria-hidden="true">↗</span></button>
-          <p class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
-        </form>
-        </div>
-        <div class="contact-panel direct-contact-panel" id="direct-panel" role="tabpanel" aria-labelledby="direct-tab" hidden>
-          <p class="mini-label">QUICK CONNECTIONS</p>
-          <h3>I'd love to hear<br><em>from you.</em></h3>
-          <div class="direct-contact-options">
-            <a href="mailto:salmannaghori@gmail.com"><span class="direct-icon">✉</span><span><small>EMAIL</small><strong>salmannaghori@gmail.com</strong></span><span aria-hidden="true">↗</span></a>
-            <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer"><span class="direct-icon">in</span><span><small>LINKEDIN</small><strong>Connect professionally</strong></span><span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer"><span class="direct-icon">⌘</span><span><small>GITHUB</small><strong>Explore my profile</strong></span><span aria-hidden="true">↗</span></a>
-          </div>
-          <button type="button" class="copy-email" id="copy-email">Copy email address <span aria-hidden="true">⧉</span></button>
-          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
-        </div>
-        <p class="contact-availability"><span class="status-dot"></span> Available to discuss Flutter Developer opportunities in Ahmedabad, remotely or with relocation.</p>
-      </div>
-    </section>
-
-    <dialog class="wall-dialog" id="wall-dialog" aria-labelledby="wall-modal-title">
-      <div class="wall-modal-content">
-        <div class="wall-modal-header">
-          <h3 id="wall-modal-title">Leave a mark on the wall</h3>
-          <button type="button" class="wall-modal-close" id="wall-modal-close" aria-label="Close modal">✕</button>
-        </div>
-        <form class="wall-form" id="wall-form">
-          <div class="wall-form-field">
-            <label class="wall-form-label" for="wall-name-input">Your Name *</label>
-            <input class="wall-input" id="wall-name-input" type="text" placeholder="e.g. Alex Rivera" maxlength="60" required>
-          </div>
-          <div class="wall-form-field">
-            <div class="wall-form-label">
-              <label for="wall-msg-input">Message</label>
-              <span class="wall-char-count" id="wall-char-count">0 / 200</span>
-            </div>
-            <textarea class="wall-textarea" id="wall-msg-input" rows="3" placeholder="Write something nice, feedback, or a friendly note..." maxlength="200"></textarea>
-          </div>
-          <div class="wall-form-field">
-            <span class="wall-form-label">Note Color</span>
-            <div class="wall-color-picker" id="wall-color-picker" role="radiogroup" aria-label="Choose note color"></div>
-          </div>
-          <div class="wall-form-field">
-            <span class="wall-form-label">Optional Drawing</span>
-            <div class="wall-canvas-container">
-              <canvas id="wall-canvas" width="480" height="200"></canvas>
-              <div class="wall-canvas-tools">
-                <button type="button" class="wall-btn-sm" id="wall-canvas-undo">Undo</button>
-                <button type="button" class="wall-btn-sm" id="wall-canvas-clear">Clear</button>
-              </div>
-            </div>
-          </div>
-          <button class="button button-primary wall-form-submit" type="submit">Pin note to Wall 📌</button>
-        </form>
-      </div>
-    </dialog>
-    <div class="wall-toast" id="wall-toast" role="status" aria-live="polite"></div>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-centered">
-      <p class="footer-quote">“Thoughtful interfaces. Strong foundations. Real-world delivery.”</p>
-      <div class="footer-socials-row">
+
+  <footer class="site-footer footer-editorial">
+    <div class="wrap">
+      <p class="footer-arabic" lang="ar" dir="rtl">﴿ وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ﴾</p>
+      <blockquote class="footer-hero-quote">Work, for Allah will observe<br>your deeds, and so will His<br>Messenger and the believers.</blockquote>
+      <p class="footer-cite"><span></span>At-Tawbah 9:105<span></span></p>
+      <div class="footer-socials footer-text-links">
         <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="projects.html">All 9 projects</a>
-        <a href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="projects.html">Projects</a>
+        <a href="wall.html">The Wall</a>
         <a href="mailto:salmannaghori@gmail.com">Email</a>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Salman Naghori. All rights reserved.</span>
-        <span class="footer-monogram">SN<span>.</span></span>
-        <a class="back-to-top-circle" href="#home" aria-label="Back to top">↑</a>
+        <span>© 2026 Salman Naghori · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></span>
+        <span class="footer-mark">SN<span>.</span></span>
+        <a class="footer-top-btn" href="#main" aria-label="Back to top">↑</a>
       </div>
     </div>
   </footer>
-  <script src="script.js?v=20261029-search-1"></script>
-  <script src="enhance.js?v=20261231-1"></script>
-  <script src="search-core.js?v=20261029-search-1"></script>
-  <script src="search.js?v=20261029-search-1"></script>
-  <script src="wall-core.js?v=20261029-1"></script>
-  <script src="wall.js?v=20261029-1"></script>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <script src="search-core.js"></script>
+  <script src="awrs.js?v=20261231h"></script>
+  <script src="world-globe.js?v=20261231h"></script>
+  
 </body>
 </html>

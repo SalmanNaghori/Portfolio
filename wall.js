@@ -75,10 +75,9 @@
 
     if (notes.length === 0) {
       const emptyDiv = document.createElement('div');
-      emptyDiv.className = 'wall-card';
+      emptyDiv.className = 'wall-empty';
       emptyDiv.style.gridColumn = '1 / -1';
-      emptyDiv.style.textAlign = 'center';
-      emptyDiv.innerHTML = '<p class="wall-card-body" style="margin:0;">The wall is waiting. Be the first to leave a mark!</p>';
+      emptyDiv.innerHTML = '<span class="float-note" style="left:12%;top:18%">Hello</span><span class="float-note" style="right:14%;top:28%;background:#bae6fd;animation-delay:-1.2s">Draw here</span><p class="wall-card-body">The wall is waiting. Be the first to leave a mark.</p>';
       grid.appendChild(emptyDiv);
       return;
     }
