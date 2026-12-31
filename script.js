@@ -102,8 +102,17 @@ const startCounters = () => {
     const target = Number(element.dataset.count || 0);
     const decimals = Number(element.dataset.decimals || 0);
     const suffix = element.dataset.suffix ?? '+';
+    const renderCount = (val) => {
+      element.textContent = val;
+      if (suffix) {
+        const span = document.createElement('span');
+        span.className = 'stat-plus';
+        span.textContent = suffix;
+        element.appendChild(span);
+      }
+    };
     if (reduceMotion) {
-      element.textContent = `${target.toFixed(decimals)}${suffix}`;
+      renderCount(target.toFixed(decimals));
       return;
     }
     const start = performance.now();
@@ -111,7 +120,7 @@ const startCounters = () => {
     const frame = now => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
+      renderCount((target * eased).toFixed(decimals));
       if (progress < 1) window.requestAnimationFrame(frame);
     };
     window.requestAnimationFrame(frame);

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdfc">
+  <meta name="theme-color" content="#08070a">
   <meta name="description" content="Salman Naghori is a Flutter Developer with 4 years of experience, 9+ production apps and 50+ API integrations. Explore real Flutter case studies, architecture, performance optimization and store releases.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Salman Naghori | Flutter Developer">
@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="projects.css?v=20261231-1">
   <link rel="stylesheet" href="search.css?v=20261029-search-1">
   <link rel="stylesheet" href="wall.css?v=20261029-1">
+  <link rel="stylesheet" href="theme.css?v=20261231-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="edge-scroll-track" aria-hidden="true"><span class="edge-scroll-thumb"></span></div>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Salman Naghori, home"><span class="brand-mark">SN<span>.</span></span><span class="brand-name">Salman Naghori</span></a>
@@ -35,7 +37,7 @@
   </header>
   <dialog class="command-overlay" id="command-palette" aria-labelledby="command-title">
     <div class="command-panel">
-      <div class="search-heading"><div><p class="search-eyebrow">EXPLORE THE PORTFOLIO</p><h2 id="command-title">Find something good.</h2></div><button type="button" class="command-close" data-close-palette aria-label="Close search">Esc <span aria-hidden="true">✕</span></button></div>
+      <div class="search-heading"><div><p class="search-eyebrow">EXPLORE THE PORTFOLIO</p><h2 id="command-title">Find something good.</h2></div><div class="command-heading-actions"><button type="button" class="theme-toggle-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme"><span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-label">Light</span></button><button type="button" class="command-close" data-close-palette aria-label="Close search">Esc <span aria-hidden="true">✕</span></button></div></div>
       <div class="command-toolbar">
         <div class="command-search"><span aria-hidden="true">⌕</span><input id="command-input" type="search" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Search projects, skills, experience…" aria-label="Search portfolio" aria-controls="search-results" aria-describedby="search-help" autofocus><button type="button" class="search-clear" id="search-clear" aria-label="Clear search text" hidden>✕</button></div>
       </div>
@@ -86,7 +88,7 @@
         <p class="hero-description">4 years building production-ready Android, iOS and Windows applications—from clean architecture and APIs to performance and app-store release.</p>
         <div class="hero-actions">
           <a class="button button-primary magnetic" href="#work">View projects <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline magnetic" href="https://drive.google.com/file/d/1QZbNRvIld-MlbTpGZGJLG_BS6gPvL2ET/view" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline magnetic" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-socials" aria-label="Professional profiles">
           <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -170,7 +172,32 @@
             <span class="mini-label">RESUME</span>
             <h3>Experience &amp;<br>details in one PDF.</h3>
             <p>4 years of Flutter development, 9+ production apps, BLoC/Cubit, Clean Architecture, and store releases.</p>
-            <a class="button button-outline" href="https://drive.google.com/file/d/1QZbNRvIld-MlbTpGZGJLG_BS6gPvL2ET/view" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="bento-card bento-education reveal" data-tilt>
+            <span class="mini-label">EDUCATION</span>
+            <h3>Bachelor of Computer Engineering</h3>
+            <p class="edu-meta">Ganpat University, Mehsana</p>
+            <div>
+              <div class="edu-timeline"><span>2020</span><i></i><span>2023</span><span class="edu-dot" aria-hidden="true"></span></div>
+              <span class="edu-cgpa">CGPA: 8.00 / 10.0</span>
+            </div>
+          </article>
+          <article class="bento-card bento-clock reveal" data-tilt>
+            <span class="mini-label">LOCAL TIME · IST</span>
+            <div class="ist-clock-face" aria-hidden="true">
+              <span class="hand hand-hour" id="ist-hour"></span>
+              <span class="hand hand-min" id="ist-min"></span>
+              <span class="hand hand-sec" id="ist-sec"></span>
+              <span class="clock-pin"></span>
+            </div>
+            <div class="ist-digital" id="ist-digital">--:--</div>
+            <span class="ist-sub">Ahmedabad · UTC+5:30</span>
+          </article>
+          <article class="bento-card bento-languages reveal" data-tilt>
+            <span class="mini-label">LANGUAGES</span>
+            <h3>Where I communicate comfortably.</h3>
+            <div class="lang-chips"><span>English</span><span>Gujarati</span><span>Hindi</span></div>
           </article>
           <article class="bento-card bento-availability reveal" data-tilt>
             <span class="mini-label"><i class="availability-dot"></i> AVAILABILITY</span>
@@ -191,9 +218,9 @@
         <div class="section-heading reveal"><div><p class="section-kicker">03 / In numbers</p><h2>Track record<br><span>in production.</span></h2></div><p>Real metrics across shipped Android, iOS and Windows apps.</p></div>
         <div class="proof-grid bento-stats" aria-label="In numbers">
           <div class="reveal"><strong data-count="4" data-decimals="0" data-suffix="">4</strong><span>Years of experience</span></div>
-          <div class="reveal"><strong data-count="9">9+</strong><span>Production applications</span></div>
-          <div class="reveal"><strong data-count="20">20+</strong><span>Feature modules delivered</span></div>
-          <div class="reveal"><strong data-count="50">50+</strong><span>API integrations</span></div>
+          <div class="reveal"><strong data-count="9">9<span class="stat-plus">+</span></strong><span>Production applications</span></div>
+          <div class="reveal"><strong data-count="20">20<span class="stat-plus">+</span></strong><span>Feature modules delivered</span></div>
+          <div class="reveal"><strong data-count="50">50<span class="stat-plus">+</span></strong><span>API integrations</span></div>
         </div>
       </div>
     </section>
@@ -221,18 +248,18 @@
       <div class="container">
         <div class="section-heading reveal"><div><p class="section-kicker">05 / My stack</p><h2>The engineering<br><span>toolkit.</span></h2></div><p>Hands-on experience from architecture and integration through testing and production release.</p></div>
         <div class="skill-icon-wall" aria-label="Core technologies">
-          <div class="tool-tile"><span class="tool-mark mark-flutter">◈</span><strong>Flutter</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-dart">◇</span><strong>Dart</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-bloc">B</span><strong>BLoC / Cubit</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-firebase">✦</span><strong>Firebase</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-objectbox">▣</span><strong>ObjectBox</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-rest">↔</span><strong>REST APIs</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-map">⌖</span><strong>Google Maps</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-git">⑂</span><strong>Git</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-s3">☁</span><strong>AWS S3</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-ios">◉</span><strong>iOS</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-android">⬡</span><strong>Android</strong></div>
-          <div class="tool-tile"><span class="tool-mark mark-testing">✓</span><strong>Testing</strong></div>
+          <div class="tool-tile" style="--brand:#54C5F8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.3 2 4.5 11.8l3 3L20.3 2h-6zm0 9.1L9.1 16.3l3 3L20.3 11.1h-6zm-2.2 8.2L14.3 22h6l-5.2-5.2-3 2.5z"/></svg><strong>Flutter</strong></div>
+          <div class="tool-tile" style="--brand:#00D2B8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 5.5 12 2l6.5 3.5v9L12 22l-6.5-3.5V5.5zm2.2 1.8v9.4L12 19.2l4.3-2.5V7.3L12 4.8 7.7 7.3z"/></svg><strong>Dart</strong></div>
+          <div class="tool-tile" style="--brand:#8E6FDB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12h7M12 8.5v7"/></svg><strong>BLoC / Cubit</strong></div>
+          <div class="tool-tile" style="--brand:#FFA000"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 17.5 8 3.5l4 7.5 2-4 4.5 10.5L12 21.5l-6.5-4z"/></svg><strong>Firebase</strong></div>
+          <div class="tool-tile" style="--brand:#F08FB9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><strong>ObjectBox</strong></div>
+          <div class="tool-tile" style="--brand:#60A5FA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 8h10M14 5l3 3-3 3M17 16H7M10 13l-3 3 3 3"/></svg><strong>REST APIs</strong></div>
+          <div class="tool-tile" style="--brand:#34D399"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg><strong>Google Maps</strong></div>
+          <div class="tool-tile" style="--brand:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a4 4 0 0 0 4 4h2m6-6v2a4 4 0 0 1-4 4h-2v2"/></svg><strong>Git</strong></div>
+          <div class="tool-tile" style="--brand:#FBBF24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 3.5 3.5 0 0 0 7 18z"/></svg><strong>AWS S3</strong></div>
+          <div class="tool-tile" style="--brand:#E5E7EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><strong>iOS</strong></div>
+          <div class="tool-tile" style="--brand:#4ADE80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 11a5 5 0 0 1 10 0v6a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6z"/><path d="M9 6.5 7.5 4M15 6.5 16.5 4M9.5 11.5h.01M14.5 11.5h.01"/></svg><strong>Android</strong></div>
+          <div class="tool-tile" style="--brand:#A78BFA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.5 11 14.5 15.5 9.5"/><circle cx="12" cy="12" r="8.5"/></svg><strong>Testing</strong></div>
         </div>
         <p class="skills-detail-kicker">HOW I APPLY THEM IN PRODUCTION</p>
         <div class="skills-grid">
@@ -247,10 +274,36 @@
       </div>
     </section>
 
+    <section class="section" id="github">
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="section-kicker">06 / Code &amp; activity</p><h2>GitHub <span>contributions.</span></h2></div><p>Live public profile activity from GitHub.</p></div>
+        <div class="github-grid">
+          <article class="github-card reveal">
+            <div class="github-head">
+              <div>
+                <a class="github-handle" href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">@SalmanNaghori ↗</a>
+                <p class="github-total" id="github-total">Contribution activity</p>
+              </div>
+              <p class="github-note" id="github-status">Loading from GitHub…</p>
+            </div>
+            <div class="github-heatmap-wrap">
+              <div class="github-heatmap" id="github-heatmap" aria-label="GitHub contribution heatmap"></div>
+            </div>
+            <div class="github-legend" aria-hidden="true"><span>Less</span><span class="github-cell" data-level="0"></span><span class="github-cell" data-level="1"></span><span class="github-cell" data-level="2"></span><span class="github-cell" data-level="3"></span><span class="github-cell" data-level="4"></span><span>More</span></div>
+          </article>
+          <div class="github-stats-stack">
+            <div class="github-stat reveal"><small>Followers</small><strong id="gh-followers">—</strong></div>
+            <div class="github-stat reveal"><small>Public repos</small><strong id="gh-repos">—</strong></div>
+            <div class="github-stat reveal"><small>Following</small><strong id="gh-following">—</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section wall-section" id="wall">
       <div class="container">
         <div class="editorial-heading reveal">
-          <p class="section-kicker">06 / The Wall</p>
+          <p class="section-kicker">07 / The Wall</p>
           <h2>Words Left <em>on the Wall.</em></h2>
           <span class="heading-stroke"></span>
         </div>
@@ -275,7 +328,7 @@
     <section class="section contact-section" id="contact">
       <div class="container contact-container">
         <div class="contact-heading">
-          <p class="section-kicker">07 / Contact</p>
+          <p class="section-kicker">08 / Contact</p>
           <h2>Let's build something <em>together.</em></h2>
           <p>OPEN TO FLUTTER ROLES, COLLABORATIONS &amp; GREAT CONVERSATIONS</p>
           <div class="social-bubbles" aria-label="Contact and social profiles">
@@ -363,14 +416,24 @@
     <div class="wall-toast" id="wall-toast" role="status" aria-live="polite"></div>
   </main>
   <footer class="site-footer">
-    <div class="container footer-main">
-      <div class="footer-intro"><span class="footer-monogram">SN<span>.</span></span><p>Flutter Developer building thoughtful mobile experiences from architecture to release.</p></div>
-      <div class="footer-column"><strong>EXPLORE</strong><a href="#home">Home</a><a href="#work">Projects</a><a href="projects.html">All 9 projects</a><a href="#wall">The Wall</a><a href="#contact">Contact</a></div>
-      <div class="footer-column"><strong>CONNECT</strong><a href="mailto:salmannaghori@gmail.com">Email</a><a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <div class="container footer-centered">
+      <p class="footer-quote">“Thoughtful interfaces. Strong foundations. Real-world delivery.”</p>
+      <div class="footer-socials-row">
+        <a href="https://www.linkedin.com/in/salmannaghori/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SalmanNaghori" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="projects.html">All 9 projects</a>
+        <a href="https://drive.google.com/file/d/1mvWX7FxfnpDlVUBbFvyKu6v6HxV6cNlF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="mailto:salmannaghori@gmail.com">Email</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Salman Naghori. All rights reserved.</span>
+        <span class="footer-monogram">SN<span>.</span></span>
+        <a class="back-to-top-circle" href="#home" aria-label="Back to top">↑</a>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© 2026 Salman Naghori. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
   </footer>
   <script src="script.js?v=20261029-search-1"></script>
+  <script src="enhance.js?v=20261231-1"></script>
   <script src="search-core.js?v=20261029-search-1"></script>
   <script src="search.js?v=20261029-search-1"></script>
   <script src="wall-core.js?v=20261029-1"></script>
